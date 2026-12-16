@@ -4,13 +4,15 @@ Dzięki, że chcesz pomóc! Każdy ma mało czasu, więc zasady są proste.
 
 ## Zasada główna
 
-Nikt nie wrzuca zmian prosto do gałęzi `main`. Każda poprawka idzie jako **pull request** (PR), a autor gry go przegląda i scala.
+Nikt nie wrzuca zmian prosto do gałęzi `main`. Każda poprawka idzie jako **pull request** (PR), a autor gry (afro) go przegląda i scala.
+
+Wysyłając pull request, zgadzasz się, że Twoja zmiana może trafić do gry i być rozpowszechniana razem z nią, także w wersji płatnej. Twoje nazwisko lub nick trafi do napisów końcowych.
 
 ## Krok po kroku
 
-1. Sklonuj repo (albo w GitHub Desktop: File > Clone repository):
+1. Na stronie repo kliknij **Fork**, żeby zrobić własną kopię, i sklonuj ją (albo w GitHub Desktop: File > Clone repository):
    ```bash
-   git clone https://github.com/<konto>/yeti-na-quadzie.git
+   git clone https://github.com/<twoj-login>/yeti-na-quadzie.git
    cd yeti-na-quadzie
    pip install -r requirements.txt
    ```
@@ -25,7 +27,7 @@ Nikt nie wrzuca zmian prosto do gałęzi `main`. Każda poprawka idzie jako **pu
    git commit -m "Szybsze rysowanie śniegu"
    git push -u origin fps-profilowanie
    ```
-5. Na GitHubie kliknij **Compare & pull request** i w opisie napisz po ludzku: co zmieniłeś, dlaczego i jak to sprawdzić.
+5. Na GitHubie, w swoim forku, kliknij **Compare & pull request** i w opisie napisz po ludzku: co zmieniłeś, dlaczego i jak to sprawdzić.
 
 ## Dobre praktyki
 

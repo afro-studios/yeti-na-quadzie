@@ -62,3 +62,11 @@ Esc/P pauza, M dźwięk, G duch, F pełny ekran, F3 licznik FPS. Pełny opis jes
 ## Chcesz pomóc?
 
 Przeczytaj [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Prawa autorskie
+
+© 2026 afro. Wszelkie prawa zastrzeżone.
+
+Kod jest publiczny, żeby łatwiej było pomagać w rozwoju gry. Możesz go czytać, uruchamiać u siebie i wysyłać poprawki przez pull requesty. Bez zgody autora nie wolno go kopiować do innych projektów, rozpowszechniać ani sprzedawać, w całości ani w części. Dotyczy to też nazwy gry, grafik, muzyki i poziomów.
+
+Czcionka Titan One ma własną licencję SIL Open Font License (`czcionki/OFL_TitanOne.txt`).
