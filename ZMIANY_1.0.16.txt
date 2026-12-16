@@ -12,9 +12,14 @@ DWÓCH GRACZY (nowy tryb, menu główne)
 
 NOWY POZIOM
 - TATRY: DOLINA KOŚCIELISKA – nowy, łatwiejszy poziom zaraz po samouczku: polana, kłody, lodowy potok, Jaskinia Mroźna, skocznie nad potokiem, cepry na Hali Pisanej, kładki i podjazd na Halę Ornak.
-- SEKRETY: ukryte wejścia na trasie prowadzą do tajnych poziomów. Pierwszy schował się w Dolinie Kościeliskiej... (podpowiedź: dach jaskini). Odkryte sekrety są w WYBORZE POZIOMU. 2 nowe osiągnięcia.
 - Dolina Nilu dłuższa o 12 km (ok. 10 s jazdy): nowy odcinek wydm w wodzie przed końcówką z mumiami. Są na nim palmy, 3 stada owiec, 2 wielbłądy, 3 skoczki, złoty oscypek nad skoczkiem i 4 punkty kontrolne.
 - Egipt III: Dolina Królów (autor). Dwie drogi przez grobowiec: dołem w środku albo górą po dachu, gdzie leży złoty oscypek.
+
+SEKRETY (nowość)
+- Na trasach są ukryte wejścia (ciemne szczeliny w skale). Wjazd w szczelinę = plansza ODKRYŁEŚ SEKRET! i od razu jazda na tajnym poziomie.
+- Odkryte sekrety zostają na stałe w WYBORZE POZIOMU pod kampanią (złote podświetlenie), z własnymi medalami i rekordami.
+- 2 nowe osiągnięcia: za znalezienie sekretu i za ukończenie tajnego poziomu.
+- Na razie jeden sekret, w Dolinie Kościeliskiej (podpowiedź: dach jaskini). Docelowo po jednym w każdej krainie.
 
 SZALEŃSTWA I BALANS
 - Utrata ostatniego życia na trasie: quad wybucha (błysk, ogień, dym, części), a yeti wylatuje w powietrze. Panel końca jazdy pojawia się po 1,6 s. Bez wybuchu przy upadku w przepaść, ruchomych piaskach i lawinie.
@@ -35,6 +40,7 @@ DARY W BEZ KOŃCA (nowość)
 - Obok serc ikonki niezużytych kasków, spadochronów i drugiego oddechu (też w kampanii, np. kask z garażu). Przy więcej niż 7 sercach HUD pokazuje jedno serce z liczbą.
 
 POPRAWKI BŁĘDÓW
+- Przepaście sprawdzone botem na wszystkich poziomach (skok przed każdą krawędzią, porównanie z 1.0.15): każda da się przeskoczyć z rozpędu, a długie zjazdy i spadki z wysoka (Zakopane, W chmurach) nie liczą się jako upadek w przepaść. W chmurach deski pod platformami są przedłużone, więc nieudany skok ląduje z powrotem na niższej desce. Zjazd w dolinę po złoty oscypek zostaje.
 - Jama yeti nie wywala gry, gdy przy pierwszej wizycie (podpowiedź o wyposażeniu) czeka też zlecenie do odebrania. Kursor zostawał na wierszu, którego na tablicy zleceń nie było.
 - Z ankiet: osiągnięcie „Baca w szoku” wymaga teraz wszystkich owiec z poziomu w Tatrach (samouczek z 5 owcami się nie liczy).
 - Tatry III W chmurach: platformy, z których skacze się na wyższą deskę, są przedłużone pod następną, więc nieudany skok ląduje z powrotem na niższej. Zjazd w dolinę pod chmurami (ze złotym oscypkiem na dole) zostaje jak był.
@@ -85,7 +91,7 @@ POZIOMY
 - Nowe progi medali we wszystkich poziomach: złoto = najlepszy czas autora (zaokrąglony w górę), srebro = złoto × 1,3, brąz = złoto × 1,7:
   Samouczek 24/32/41 s (było 75/110/160), Tatry I Zakopane 128/167/218 s (było 115/157/215), Tatry II Ferie u bacy 120/156/204 s (było 132/173/229),
   Tatry III W chmurach 71/93/121 s (było 108/147/193), Tatry IV Na szczyt 134/175/228 s (było 168/218/280), Egipt I Kair 94/123/160 s (było 82/100/125),
-  Egipt II Dolina Nilu: po wydłużeniu tymczasowo 58/76/99 s i limit 2:30 (do przeliczenia po nowym przejeździe autora).
+  Egipt II Dolina Nilu (po wydłużeniu) 74/97/126 s, limit 2:30; Egipt III Dolina Królów 71/93/121 s, limit 5:00 (z przejazdów autora 15.12).
 
 RUCHOME PIASKI (nowa nawierzchnia)
 - W pędzie prawie nie przeszkadzają. Wolniej niż ok. 30 km/h mocno trzymają koła.
