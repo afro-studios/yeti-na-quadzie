@@ -1,0 +1,413 @@
+{
+ "format": 1,
+ "nazwa": "SAMOUCZEK: SZKÓŁKA BACY",
+ "limit_czasu": 300,
+ "start": 170,
+ "meta": 18900,
+ "teren": [
+  [
+   0,
+   400
+  ],
+  [
+   1500,
+   400
+  ],
+  [
+   2100,
+   250
+  ],
+  [
+   2700,
+   420
+  ],
+  [
+   4300,
+   420
+  ],
+  [
+   5200,
+   430
+  ],
+  [
+   6200,
+   700
+  ],
+  [
+   7700,
+   700
+  ],
+  [
+   8000,
+   720
+  ],
+  [
+   9000,
+   1000
+  ],
+  [
+   9500,
+   1000
+  ],
+  [
+   10000,
+   1010
+  ],
+  [
+   13900,
+   1010
+  ],
+  [
+   14400,
+   1010
+  ],
+  [
+   16000,
+   1010
+  ],
+  [
+   19500,
+   1010
+  ]
+ ],
+ "nawierzchnie": [
+  {
+   "typ": "lod",
+   "x0": 10200,
+   "x1": 11150
+  },
+  {
+   "typ": "zaspa",
+   "x0": 11650,
+   "x1": 11950
+  }
+ ],
+ "skocznie": [
+  {
+   "x": 7550,
+   "w": 220,
+   "h": 110
+  },
+  {
+   "x": 9550,
+   "w": 200,
+   "h": 90
+  }
+ ],
+ "przepasci": [
+  {
+   "x": 14000,
+   "w": 200
+  }
+ ],
+ "obiekty": [
+  {
+   "typ": "kloda",
+   "x": 3300,
+   "o": 0,
+   "w": 60
+  },
+  {
+   "typ": "oscypek",
+   "x": 3700,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 3760,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 3820,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 3880,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 3940,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 4000,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 4060,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 4120,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 4180,
+   "o": 20
+  },
+  {
+   "typ": "oscypek",
+   "x": 4240,
+   "o": 20
+  },
+  {
+   "typ": "owca",
+   "x": 4650,
+   "o": 0
+  },
+  {
+   "typ": "owca",
+   "x": 4760,
+   "o": 0
+  },
+  {
+   "typ": "owca",
+   "x": 4870,
+   "o": 0
+  },
+  {
+   "typ": "owca",
+   "x": 4980,
+   "o": 0
+  },
+  {
+   "typ": "baran",
+   "x": 6450,
+   "o": 0
+  },
+  {
+   "typ": "checkpoint",
+   "x": 6900,
+   "o": 0
+  },
+  {
+   "typ": "oscypek",
+   "x": 7900,
+   "o": 140
+  },
+  {
+   "typ": "oscypek",
+   "x": 7990,
+   "o": 140
+  },
+  {
+   "typ": "oscypek",
+   "x": 8080,
+   "o": 140
+  },
+  {
+   "typ": "oscypek",
+   "x": 8170,
+   "o": 140
+  },
+  {
+   "typ": "oscypek",
+   "x": 8260,
+   "o": 140
+  },
+  {
+   "typ": "oscypek",
+   "x": 8350,
+   "o": 140
+  },
+  {
+   "typ": "oscypek",
+   "x": 8440,
+   "o": 140
+  },
+  {
+   "typ": "oscypek",
+   "x": 8530,
+   "o": 140
+  },
+  {
+   "typ": "checkpoint",
+   "x": 11000,
+   "o": 0
+  },
+  {
+   "typ": "checkpoint",
+   "x": 13300,
+   "o": 0
+  },
+  {
+   "typ": "cepr",
+   "x": 15500,
+   "o": 0
+  },
+  {
+   "typ": "kozica",
+   "x": 16600,
+   "o": 0
+  },
+  {
+   "typ": "zloty",
+   "x": 17550,
+   "o": 170
+  },
+  {
+   "typ": "drzewo",
+   "x": 500,
+   "o": 0
+  },
+  {
+   "typ": "drzewo",
+   "x": 1100,
+   "o": 0
+  },
+  {
+   "typ": "drzewo",
+   "x": 2900,
+   "o": 0
+  },
+  {
+   "typ": "drzewo",
+   "x": 5600,
+   "o": 0
+  },
+  {
+   "typ": "drzewo",
+   "x": 10600,
+   "o": 0
+  },
+  {
+   "typ": "drzewo",
+   "x": 12800,
+   "o": 0
+  },
+  {
+   "typ": "drzewo",
+   "x": 15000,
+   "o": 0
+  },
+  {
+   "typ": "drzewo",
+   "x": 17900,
+   "o": 0
+  }
+ ],
+ "platformy": [],
+ "podpowiedzi": [
+  {
+   "x": 260,
+   "ikona": "GO",
+   "tekst": "JEDZIEMY!|PRAWO / D = GAZ. Jedź w prawo, do schroniska.",
+   "w": 1000
+  },
+  {
+   "x": 1270,
+   "ikona": "STOP",
+   "tekst": "HAMULEC|LEWO / A hamuje, a przytrzymany cofa.",
+   "w": 360
+  },
+  {
+   "x": 1650,
+   "ikona": "!",
+   "tekst": "GÓRKI|Z górki przyspieszasz, pod górę zwalniasz.|Rozpędź się przed podjazdem.",
+   "w": 1000
+  },
+  {
+   "x": 2750,
+   "ikona": "!",
+   "tekst": "KŁODA!|SPACJA = SKOK W GÓRĘ, Z GAZEM W DAL.|Wjazd w kłodę z boku zabiera życie.",
+   "w": 800
+  },
+  {
+   "x": 3650,
+   "ikona": "+5",
+   "tekst": "OSCYPKI|Zbieraj je po drodze: za monety kupisz|ulepszenia w garażu.",
+   "w": 600
+  },
+  {
+   "x": 4300,
+   "ikona": "!",
+   "tekst": "OWCE|Owce bacy rozjeżdżasz bez strachu.|Kilka pod rząd = SERIA i więcej punktów.",
+   "w": 850
+  },
+  {
+   "x": 5250,
+   "ikona": "!",
+   "tekst": "BARAN|Baran jest ciężki: rozpędź się z górki do 60 km/h,|inaczej odbijesz się i stracisz życie.",
+   "w": 1400
+  },
+  {
+   "x": 6750,
+   "ikona": "!",
+   "tekst": "PUNKT KONTROLNY|Po wypadku wracasz do ostatniej zielonej flagi.",
+   "w": 450
+  },
+  {
+   "x": 7200,
+   "ikona": "!",
+   "tekst": "SKOCZNIA I SALTO|W locie przytrzymaj DÓŁ / S, a yeti kręci salto.|Puść i wyląduj na kołach! Salto = 750 pkt.",
+   "w": 1500
+  },
+  {
+   "x": 9000,
+   "ikona": "!",
+   "tekst": "JESZCZE RAZ!|Krzywe lądowanie = GLEBA.|Puść DÓŁ trochę przed ziemią, quad sam się wyprostuje.",
+   "w": 1000
+  },
+  {
+   "x": 10100,
+   "ikona": "!",
+   "tekst": "LÓD|Ślisko: koła ledwo trzymają, hamuj wcześniej.",
+   "w": 1000
+  },
+  {
+   "x": 11300,
+   "ikona": "!",
+   "tekst": "ZASPA|Głęboki śnieg mocno hamuje.",
+   "w": 700
+  },
+  {
+   "x": 12100,
+   "ikona": "!",
+   "tekst": "JAZDA NA JEDNYM KOLE|Gaz w pędzie podnosi przód, hamulec tył.|Trzymaj równowagę: za wysoko = gleba.",
+   "w": 1100
+  },
+  {
+   "x": 13450,
+   "ikona": "!",
+   "tekst": "PRZEPAŚĆ|Rozpędź się i skocz tuż przed krawędzią.|Upadek = minus życie, wracasz do flagi.",
+   "w": 750
+  },
+  {
+   "x": 14500,
+   "ikona": "!",
+   "tekst": "CEPR NA SANKACH|Zjeżdża prosto na ciebie: przeskocz go!",
+   "w": 1100
+  },
+  {
+   "x": 16000,
+   "ikona": "!",
+   "tekst": "KOZICA|Skacze w górę i w dół. Przejedź pod nią,|kiedy jest w górze, albo ją przeskocz.",
+   "w": 900
+  },
+  {
+   "x": 17000,
+   "ikona": "100",
+   "tekst": "ZŁOTY OSCYPEK|Wisi wysoko: skocz po niego.|Za pierwszym razem daje 100 monet.",
+   "w": 900
+  },
+  {
+   "x": 18000,
+   "ikona": "!",
+   "tekst": "SCHRONISKO|Zatrzymaj się przy nim (poniżej 25 km/h).|Im szybciej dojedziesz, tym lepszy medal!",
+   "w": 1000
+  }
+ ],
+ "medale": {
+  "zloto": 24,
+  "srebro": 32,
+  "braz": 41
+ },
+ "klimat": "brak"
+}

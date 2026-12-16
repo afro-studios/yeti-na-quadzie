@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Pliki, które gra tworzy sama przy graniu (każdy ma swoje)
+yeti_zapis.json
+yeti_rekord.txt
+yeti_dziennik.csv
+yeti_blad.txt
+yeti_zapis*.json
+yeti_zapis*.tmp
+yeti_zapis_uszkodzony_*.json
+
+# Plik demo.json włącza wersję demo (wzór: demo.json.wzor)
+demo.json
+
+# Muzyka generuje się sama przy pierwszym uruchomieniu (gen_muzyka.py)
+muzyka/
+
+# Budowanie exe (ZBUDUJ_EXE.bat, ZBUDUJ_DLA_TESTEROW.bat)
+build/
+dist/
+paczka/
+YetiNaQuadzie_gotowe/
+*.spec
+*.exe
+*.zip
+*.pdf
+
+# Edytory i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

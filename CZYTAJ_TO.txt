@@ -1,0 +1,21 @@
+YETI NA QUADZIE - demo alpha 1.0.16
+
+1. Wypakuj zip: prawy przycisk > "Wyodrębnij wszystko" > "Wyodrębnij".
+   Nie uruchamiaj gry z wnętrza zipa.
+2. W folderze YetiNaQuadzie kliknij dwa razy YetiDemo.exe.
+3. Jeśli Windows pokaże ostrzeżenie SmartScreen: "Więcej informacji" > "Uruchom mimo to".
+Nie przenoś samego exe - foldery poziomy, czcionki i teksty muszą leżeć obok.
+Linux: przez Wine (wine YetiDemo.exe). Mac: na razie brak.
+
+Sterowanie: strzałki/WASD, spacja skok, w powietrzu strzałka w dół salto.
+Esc/P pauza, M dźwięk, G duch, F pełny ekran. Pełny opis: menu > JAK GRAĆ.
+Nowość w 1.0.16: nowy poziom EGIPT III: DOLINA KRÓLÓW, dłuższa Dolina Nilu, wybuchy quada, dary w BEZ KOŃCA, szybsza lawina, ostry obraz (USTAWIENIA > OBRAZ) i poprawki z ankiet. Wcześniej: modele quadów i wyposażenie, Dolina Nilu, zlecenia bacy, wyzwanie dnia, bezpieczniejsze zapisy, tryb BEZ KOŃCA z lawiną, kraina Egipt.
+
+PO GRANIU odeślij nam z folderu gry:
+  - yeti_dziennik.csv  (zapis każdej próby, tworzy się sam)
+  - yeti_blad.txt      (tylko jeśli gra się wysypała)
+I wypełnij krótką ankietę (ok. 5 minut), link dostaniesz razem z grą.
+
+Dzięki za testy!
+
+Pliki, pytania i błędy wysyłaj autorowi gry (kontakt dostajesz razem z paczką).

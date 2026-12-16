@@ -1,0 +1,19 @@
+{
+ "poziomy": [
+  "poziom_0_samouczek.json",
+  "poziom_1_tatry_zakopane.json",
+  "poziom_3_tatry_chmury.json",
+  "poziom_5_egipt_kair.json"
+ ],
+ "modele": [
+  "bura",
+  "halny"
+ ],
+ "akcesoria": [
+  "kask",
+  "lancuchy",
+  "sprezyny"
+ ],
+ "max_ulepszenie": 2,
+ "strona_steam": ""
+}

@@ -1,0 +1,259 @@
+YETI NA QUADZIE – co nowego w 1.0.16
+
+NOWY POZIOM
+- Dolina Nilu dłuższa o 12 km (ok. 10 s jazdy): nowy odcinek wydm w wodzie przed końcówką z mumiami. Są na nim palmy, 3 stada owiec, 2 wielbłądy, 3 skoczki, złoty oscypek nad skoczkiem i 4 punkty kontrolne.
+- Egipt III: Dolina Królów (autor). Dwie drogi przez grobowiec: dołem w środku albo górą po dachu, gdzie leży złoty oscypek.
+
+SZALEŃSTWA I BALANS
+- Utrata ostatniego życia na trasie: quad wybucha (błysk, ogień, dym, części), a yeti wylatuje w powietrze. Panel końca jazdy pojawia się po 1,6 s. Bez wybuchu przy upadku w przepaść, ruchomych piaskach i lawinie.
+- Koła brudzą się od trasy: po zaspie oblepia je śnieg (w Egipcie piasek z wydmy), po ruchomych piaskach błoto. Grudy odpadają w pędzie, brud schodzi po kilku sekundach, a w wodzie od razu.
+- Punkty podzielone przez 10 (owca 10, baran 25, oscypek 5, salto 50, meta 100 itd.). Stare rekordy w zapisie też są przeliczone (zapis wersja 3), a exp, monety i poziom rozwoju zostają takie same. Zlecenie „Rachunek od bacy” liczy 3000–10 000 punktów. Osiągnięcia „Pięciocyfrowy baca” (10 000) i „Rekordzista hal” (30 000) mają stare progi, więc są teraz 10× trudniejsze.
+- Lawina w BEZ KOŃCA i wyzwaniu dnia przyspiesza 2× szybciej i może jechać 2× szybciej (do 3000 zamiast 1500). Startuje dalej (300 m zamiast 150 m), żeby nie łapała od razu. Na Burze dogania po ok. 15–30 s jazdy z wywrotkami.
+- Tatry mają teraz zimny silnik na wszystkich poziomach (bez samouczka i BEZ KOŃCA): na starcie mniej mocy, rozgrzewa się na gazie, bez gazu stygnie. W jaskini (L) jest mróz: bez gazu stygnie 3× szybciej, a na gazie grzeje się 2× wolniej (napis MRÓZ przy termometrze).
+- Progi medali na ekranie gry i na liście poziomów w minutach i sekundach (ZŁOTO DO 2:24 zamiast 144 s).
+
+DARY W BEZ KOŃCA (nowość)
+- Po 500 m jazda staje i wybierasz 1 z 3 losowych darów. Kolejne wybory po 1250, 2250, 3500, 5000 m… (każdy odstęp o 250 m dłuższy). Dar działa tylko do końca tej jazdy.
+- Wybór: strzałki + Enter/skok albo od razu 1–3. Przez pierwsze 0,6 s nic się nie wybiera, żeby przypadkowy skok nie kliknął karty. Wzięte dary widać pod licznikiem lawiny.
+- Wyzwanie dnia zostaje bez darów, żeby wyniki dało się porównywać.
+- Bez limitów wzięć. Dary od statystyk mają malejący przyrost i sufit (turbo do +60% mocy i +32% prędkości, sprężyny do +40%, magnes do 733, złota skrzynka do ×4), więc nic nie rośnie wykładniczo. Karta pokazuje, ile da właśnie ten egzemplarz. Wzięty dar losuje się potem rzadziej.
+- Łańcuchy, pług, niski środek ciężkości i dłuższa seria to teraz jeden dar: ZESTAW TERENOWY.
+- Nowe: APTECZKA BACY (na każdym punkcie kontrolnym 1/4 serca, widać zapełniające się serce) i ZDERZAK (po uderzeniu zostaje 40% rozpędu zamiast odbicia w tył, kolejne więcej).
+- Rzadkie dary na złotej karcie (najwyżej jeden na wybór, ok. 1 na 5 wyborów): PODWÓJNY SKOK, DRUGI ODDECH oraz super umiejętności NITRO, SKÓRA MAMUTA, LEWITACJA, WYRZUTNIA OSCYPKÓW i OŚWIECENIE (tylko gdy nie masz innej super umiejętności; ta sama dokłada ładunki).
+- Obok serc ikonki niezużytych kasków, spadochronów i drugiego oddechu (też w kampanii, np. kask z garażu). Przy więcej niż 7 sercach HUD pokazuje jedno serce z liczbą.
+
+POPRAWKI BŁĘDÓW
+- Jama yeti nie wywala gry, gdy przy pierwszej wizycie (podpowiedź o wyposażeniu) czeka też zlecenie do odebrania. Kursor zostawał na wierszu, którego na tablicy zleceń nie było.
+- Z ankiet: osiągnięcie „Baca w szoku” wymaga teraz wszystkich owiec z poziomu w Tatrach (samouczek z 5 owcami się nie liczy).
+- Z ankiet: w Tatrach III nie da się już spaść pod platformy i wdrapać skokami po zboczu w dole, omijając platformy. Spadek w jednym locie o ponad 2500 px albo zjazd poniżej dna poziomu (nowy klucz "dno" w pliku poziomu) to upadek w przepaść.
+- Z ankiet: nowa opcja USTAWIENIA > OBRAZ: OSTRY (PIKSELE) / GŁADKI. Domyślnie ostry: na monitorach, gdzie gra powiększa obraz o niecałkowitą wielkość (np. 1440p), nie ma już rozmycia.
+- Skok tuż przed przepaścią (1–5 px przed krawędzią) nie zabiera już życia. Nachylenie przy krawędzi liczyło się z dna przepaści, przez co skok był za słaby, a lądowanie na samym brzegu po drugiej stronie wyrzucało quada w dół. To był ten błąd „2 px łapie, 4–6 nie”.
+- Salta w miejscu nie dają punktów: salto liczy się po skoku min. 150 px do przodu i z lądowaniem dalej niż poprzednie zaliczone (napis „Salto w miejscu: bez punktów”).
+- Wybór daru: każdy przypisany klawisz skoku (spacja, W, ↑) bierze kartę.
+- Zmiana klawiszy: ponowne przypisanie tego samego klawisza niczego nie kasuje. Klawisz zajęty przez inną akcję zamienia się z nią miejscami. Gdy tamta akcja straciłaby jedyny klawisz, gra odmawia i mówi dlaczego.
+- Restart działa przypisanym klawiszem także po porażce i w pauzie. Podpowiedzi pokazują właściwy klawisz.
+- Osiągnięcie „Owcza seria” liczy tylko owce pod rząd (salta i inne triki przerywają serię).
+- „Bez straty życia” (serce przy poziomie, Mistrz Podhala) liczy się względem żyć ze startu (Mamut: 4 z 4).
+- Zlecenie „Globalne ocieplenie” zalicza tylko Kair.
+- Edukacja i skrzynka na oscypki liczą premię narastająco, więc ułamki monet nie przepadają (20 × 5 monet z Edukacją I = 110, skrzynka: 20 oscypków = 125 w każdej kolejności).
+- Nitro: nie da się go użyć przy zgaszonym silniku (ładunek zostaje), a drugie wciśnięcie w trakcie działania nie zjada ładunku.
+- Chłodnica: opis zgodny z działaniem („silnik wytrzymuje o 35% dłużej, zanim się przegrzeje”).
+- Ruchome piaski mają własną przyczynę straty (komunikat i dziennik), a nie „Spadłeś w przepaść!”.
+- Wyzwanie dnia zaczęte przed północą liczy się do swojego dnia (jego trasa, cel i nagroda).
+- Zły wpis w zapisie (tekst zamiast liczby, lista zamiast słownika w garażu, zleceniach, rozwoju, wyzwaniu) nie blokuje już startu. Gdyby mimo to start się nie udał, gra robi kopię zapisu i próbuje bez mniej ważnych sekcji. Monety, garaż i wyniki tras zostają.
+- Brakujący plik poziomu z kampania.txt: gra pokazuje w menu jego nazwę, a ZBUDUJ_DLA_TESTEROW.bat przerywa pakowanie.
+- Ekran awarii podaje ścieżkę raportu tylko wtedy, gdy plik naprawdę powstał. W przeciwnym razie pokazuje opis błędu. Obsługa błędów obejmuje też start gry.
+- Dziennik: klatka_max_ms to teraz najdłuższa klatka całej jazdy, a nowa kolumna klatka_max_po_starcie_ms pomija pierwsze 30 klatek. Przyczyna straty życia nie wychodzi już jako „?”.
+- Angielska wersja: przetłumaczone licznik lawiny, „SILNIK ZGASŁ!”, „PRZEGRZANIE! PUŚĆ GAZ”, napisy umiejętności, zakładka rozwoju i ok. 40 innych tekstów.
+
+PIERWSZE WRAŻENIE (po ankiecie)
+- Pytanie po jeździe: na ekranie mety i końca jazdy „Jak było?”. Klawisz 1–5 ocenia jazdę (można zmienić zdanie, wciskając inną cyfrę). Ocena trafia do nowej kolumny „ocena” w yeti_dziennik.csv. Bez odpowiedzi zostaje puste pole.
+- Na mecie „do złota: X s” (albo do srebra/brązu) jest większe i w kolorze medalu.
+- Garaż: przy pierwszej wizycie gra otwiera zakładkę QUAD na wyposażeniu i pokazuje krótką podpowiedź o slotach.
+- Wyposażenie jest zaraz pod modelami quadów (wcześniej na samym dole listy, pod ulepszeniami).
+- Na zakładce QUAD czerwona kropka z liczbą wolnych slotów, gdy jest co założyć. Pod zakładkami widać, co siedzi w slotach.
+- Wybrana część pokazuje, co zmienia: wartość bez niej i z nią (np. „siła skoku: 640 > 704”).
+- Tatry III W chmurach: tabliczka przed lodową rynną zaraz za startem („Na samym gazie stąd nie wyjedziesz. Skacz pod górę!”). Z rynny wyjeżdża się tylko skokami, a nowi gracze o tym nie wiedzieli (tester z 1.0.05 skończył tu grę).
+
+TRYB DEMO (na Steam Next Fest)
+- Gra staje się demem, gdy obok niej leży plik demo.json. Wzór: demo.json.wzor (skopiuj jako demo.json). Bez pliku to zwykła gra.
+- Demo ma tylko poziomy z listy (domyślnie: Samouczek, Tatry I Zakopane, Tatry III W chmurach, Egipt I Kair), modele Bura i Halny, wyposażenie: kask, łańcuchy, sprężyny, ulepszenia do poziomu 2. Reszta w garażu ma napis PEŁNA GRA.
+- W menu jest LISTA ŻYCZEŃ, a ekran końca dema zaprasza do pełnej gry. Enter otwiera stronę gry na Steamie (adres w demo.json, "strona_steam"; pusty = napis, że strona jeszcze nie działa).
+- Zapis dema leży w folderze użytkownika (%APPDATA%\YetiNaQuadzie\yeti_zapis_demo.json). Pełna gra bez własnego zapisu wczytuje go przy pierwszym starcie („Wczytano postęp z dema”).
+
+ZAPIS
+- Duchy zapisują się w spakowanej postaci: zapis autora zmalał z ok. 1 MB do ok. 160 KB, a duchy odtwarzają się co do piksela. Stare zapisy przerabiają się same przy pierwszym wczytaniu.
+
+EDYTOR
+- Edytor wygląda jak kraina poziomu: po przełączeniu na Egipt (F7) teren jest piaskiem, niebo pustynne, a zamiast owiec, baranów, ceprów, kozic, kłód i świerków widać skarabeusze, wielbłądy, mumie, skoczki, kamienne bloki i palmy. Pasek narzędzi też zmienia nazwy (Wydma, Blok, Skarabeusz, Wielbłąd, Palma, Mumia, Skoczek). Na dole paska stanu widać nazwę krainy.
+- Nowe narzędzie R: ruchome piaski (malowane przeciągnięciem jak lód, zaspa i oaza).
+- Nowe narzędzie L: grobowiec (malowany przeciągnięciem). Nad trasą pojawia się ciemna komora z hieroglifami, kamiennym stropem i kolumnami przy wejściach. Sufit wisi 330 px nad terenem: zwykły skok go nie sięga, ale wybicie ze skoczni kończy się odbiciem od stropu. W grobowcu jest cień, więc silnik stygnie jak pod palmą. Razem z platformami (P) daje to dwie trasy: górą po platformach i dołem przez grobowce. Po wierzchu stropu da się jechać jak po platformie (wjazd z góry, np. wybiciem ze skoczni). Na dachu nie ma cienia. W Tatrach to samo narzędzie robi jaskinię: skalne wnętrze z soplami, a dach jest oblodzony (jedzie się po nim jak po lodzie).
+
+POZIOMY
+- Nowe progi medali we wszystkich poziomach: złoto = najlepszy czas autora (zaokrąglony w górę), srebro = złoto × 1,3, brąz = złoto × 1,7:
+  Samouczek 24/32/41 s (było 75/110/160), Tatry I Zakopane 128/167/218 s (było 115/157/215), Tatry II Ferie u bacy 120/156/204 s (było 132/173/229),
+  Tatry III W chmurach 71/93/121 s (było 108/147/193), Tatry IV Na szczyt 134/175/228 s (było 168/218/280), Egipt I Kair 94/123/160 s (było 82/100/125),
+  Egipt II Dolina Nilu: po wydłużeniu tymczasowo 58/76/99 s i limit 2:30 (do przeliczenia po nowym przejeździe autora).
+
+RUCHOME PIASKI (nowa nawierzchnia)
+- W pędzie prawie nie przeszkadzają. Wolniej niż ok. 30 km/h mocno trzymają koła.
+- Gdy quad prawie stoi (poniżej ok. 11 km/h), zaczyna się zapadać: napis „Zapadasz się!”, quad schodzi w piasek. Po 1,8 s piaski go wciągają – strata życia i powrót do punktu kontrolnego (jeśli punkt stoi w piaskach, gra cofa przed nie).
+- Z gazem da się z nich powoli wyjechać. Przód się zakopuje, więc w piaskach trudniej o wheelie i wywrotkę.
+
+YETI NA QUADZIE – co nowego w 1.0.15
+
+NOWY POZIOM: EGIPT II – DOLINA NILU
+- Przeprawa brodem przez Nil: woda ciągnie się przez całą trasę. Chłodzi silnik (upał nie straszny), ale hamuje, więc liczy się rozpęd i skoki.
+- Wielka wydma na początku, trzy pagórki nad rzeką, kozice na szczytach, wielbłądy w dolinach i mumie zjeżdżające na końcowym podjeździe.
+- 9 punktów kontrolnych, oscypki na całej trasie i 2 złote oscypki na szczytach pagórków. Limit 2:30, medale 75 / 95 / 120 s.
+
+MODELE QUADÓW (Jama Yeti, zakładka QUAD)
+- 5 quadów, każdy jeździ inaczej:
+  BURA 125 (za darmo, 2 sloty) – quad bacy, niczym się nie wyróżnia i niczym nie zawodzi.
+  HALNY 450 (1500 monet, 2 sloty) – sportowy: najszybszy, ale narowisty, łatwo o wheelie i glebę.
+  MAMUT 800 (2000 monet, 3 sloty) – ciężki: wolno się rozpędza, ale +1 życie i rozjeżdża barany przy mniejszej prędkości.
+  KOZICA 250 (1200 monet, 1 slot) – lekki akrobata: wyższy skok i szybsze salta.
+  FARAON X (1800 monet, 2 sloty) – na upał: silnik prawie się nie grzeje, ale na lodzie się ślizga.
+- Każdy model ma inny wygląd na trasie (koła, gąsienice mamuta, rama kozicy, spojler halnego, złoty pas faraona).
+- Przy wyborze widać paski: prędkość, przyspieszenie, stabilność, odporność. Ulepszenia z garażu i rozwój yetiego działają na każdym modelu.
+- W WYZWANIU DNIA wszyscy jadą burą, żeby wyniki dało się porównać.
+
+WYPOSAŻENIE W SLOTACH
+- Akcesoria zakłada się w sloty modelu (kozica 1, bura/halny/faraon 2, mamut 3). Pełne sloty = trzeba coś zdjąć.
+- 4 nowe akcesoria: CHŁODNICA (350, silnik grzeje się o 35% wolniej), AMORTYZATORY (450, twarde lądowania mniej hamują), SPRĘŻYNY (500, skok o 10% wyższy), SKRZYNKA NA OSCYPKI (600, +25% monet za oscypki). Do tego dawne łańcuchy i kask.
+- Każdy model pamięta swój zestaw wyposażenia: przesiadka na innego quada i z powrotem przywraca to, co miał założone.
+
+SKOK – POPRAWKI
+- Skocznia: wciśnięcie skoku tuż przed krawędzią skoczni dawało dużo krótszy lot niż kilka pikseli wcześniej albo później. Teraz każdy moment daje taki sam, pełny lot.
+- Spóźniony skok: do 0,12 s po zjechaniu ze skoczni skok wciąż się liczy.
+- Spamowanie spacją pod górę nie wynosi już quada na każdą ścianę. Seria skoków na stromym podjeździe daje tylko mały zapas prędkości, a sama spacja bez gazu nic nie daje.
+
+OSIĄGNIĘCIA
+- 3 nowe (razem 59): drugi model quada, wszystkie modele, komplet wyposażenia w 3 slotach.
+
+INNE
+- JAK GRAĆ: strona Jamy Yeti opisuje modele i wyposażenie.
+- Tłumaczenie angielskie nowych tekstów oraz brakujących dotąd nazw i opisów osiągnięć.
+
+YETI NA QUADZIE – co nowego w 1.0.14
+
+ZLECENIA BACY (Jama Yeti, nowa zakładka ZLECENIA)
+- W chacie bacy wisi tablica ogłoszeń z 3 zleceniami, np. „Strzyżenie po góralsku” (rozjedź owce), „Baranie rogi”, „Dostawa do schroniska” (oscypki), „Latający góral” (salta), „Podwójny przemyt” (podwójne salta), „Problemy z turystami” (przeskocz ceprów), „Yeti kontra natura” (metry przed lawiną), „Globalne ocieplenie” (Kair bez przegrzania) i inne – razem 13 rodzajów.
+- Postęp liczy się w każdym trybie: kampania, BEZ KOŃCA i WYZWANIE DNIA. Wykonane zlecenie pokazuje napis na dole ekranu.
+- Nagroda (monety i exp) do odebrania na tablicy klawiszem Enter, potem baca wiesza nowe zlecenie.
+- Każdego dnia zlecenia bez postępu zamieniają się na świeże, a jedno dowolne zlecenie możesz raz dziennie wymienić za darmo (Delete).
+- Gdy coś czeka na odebranie, przy JAMIE YETI w menu świeci się licznik, a jama otwiera się od razu na tablicy.
+
+WYZWANIE DNIA (menu główne)
+- Codziennie jedna trasa z generatora trybu BEZ KOŃCA. Losuje się z daty, więc tego dnia każdy gracz dostaje identyczną trasę.
+- Wszyscy jadą tym samym quadem: ulepszenia i super umiejętność ustalone na dany dzień, bez Twojego garażu i rozwoju yetiego. Liczy się tylko jazda.
+- Modyfikator dnia: Zwykły dzień, Wściekła lawina, Leniwa lawina, Mroźny poranek albo Dzień bacy (jedno życie mniej, podwójna nagroda).
+- Cel dnia w metrach: za pierwsze przejechanie celu jest nagroda (monety i exp), raz dziennie.
+- Lokalny rekord dnia, historia ostatnich dni, seria dni z rzędu i duch najlepszego przejazdu dnia.
+
+OSIĄGNIĘCIA
+- 4 nowe (razem 56): pierwsze zlecenie, 25 zleceń, cel wyzwania dnia, 5 dni wyzwania z rzędu.
+
+BEZPIECZNIEJSZE ZAPISY GRY
+- Zapis jest atomowy: gra pisze najpierw do pliku tymczasowego i dopiero potem podmienia yeti_zapis.json. Wysypanie się gry albo zanik prądu w trakcie zapisu nie psuje już postępu.
+- Przy każdym uruchomieniu powstaje kopia zapasowa yeti_zapis.bak.json.
+- Uszkodzony zapis nie kasuje postępu: gra odkłada go jako yeti_zapis_uszkodzony_<data>.json (wyślij nam go!) i wczytuje kopię. W menu pojawia się informacja, co się stało.
+- Zapis ma numer wersji formatu i stare zapisy są automatycznie przenoszone na nowy format. Złe wartości w pliku (np. tekst zamiast liczby) gra naprawia sama.
+- W trakcie jazdy gra zapisuje na dysk najwyżej co 8 sekund i od razu po końcu jazdy, zamiast przy każdym oscypku (mniej szarpania). Przy wyjściu i przy błędzie gry odłożony zapis i tak trafia na dysk.
+- Gdy folder gry jest tylko do odczytu, zapis trafia do %APPDATA%\YetiNaQuadzie. Gdy zapisać się nie da, menu pokazuje ostrzeżenie zamiast cicho gubić postęp.
+
+REKORDY
+- Rekordy wszystkich trybów są obsługiwane w jednym miejscu (rekordy.py) i mają datę pobicia.
+- Poprawka: próby w trybie BEZ KOŃCA nie zaśmiecają już listy poziomów (przenoszą się do rekordów BEZ KOŃCA).
+
+POPRAWKI ZE ZGŁOSZEŃ TESTERÓW
+- Suwak muzyki ustawiony na 0 liczy się jako wyciszenie (także do osiągnięcia „Cisza w górach”). Gdy dźwięk jest wyciszony klawiszem M, w ustawieniach widać napis WYCISZONE (M), a podgłośnienie suwakiem wyłącza wyciszenie.
+- Osiągnięcia „na każdym poziomie” (wszystkie poziomy, wszystkie złote oscypki, złoto wszędzie, Mistrz Podhala) pokazują pod listą, które poziomy jeszcze zostały.
+- W WYBORZE POZIOMU przy ukończonym poziomie jest serce: czerwone = przejechany bez straty życia, puste = jeszcze nie.
+
+INNE
+- Nowa strona w JAK GRAĆ: zlecenia i wyzwanie dnia. Tłumaczenie angielskie nowych tekstów.
+
+YETI NA QUADZIE – co nowego w 1.0.13
+
+NOWY TRYB: BEZ KOŃCA (menu główne)
+- Losowa trasa w Tatrach, przy każdej jeździe inna: pagórki z owcami, zjazdy po lodzie, podjazdy, skocznie nad przepaściami, ceprzy, kozice z kłodami, barany, hopki i zaspy.
+- Im dalej, tym trudniej: więcej ceprów i kozic, szersze przepaści, więcej podjazdów.
+- Z tyłu goni lawina, która cały czas przyspiesza. Na górze ekranu dystans, rekord i odległość lawiny; gdy jest blisko, lewa krawędź ekranu bieleje i miga ostrzeżenie.
+- Koniec, gdy lawina dogoni yetiego albo skończą się życia. Po jeździe: dystans, punkty, rekord, exp (połowa stawki z kampanii) i monety za oscypki.
+- 2 nowe osiągnięcia: 3000 m i 8000 m przed lawiną.
+
+POPRAWKA SKOCZNI
+- Gdy quad wybił się minimalnie przed krawędzią skoczni i od razu na nią opadł, potrafił stanąć w miejscu na krawędzi. Teraz wylatuje normalnie pod kątem skoczni.
+
+
+YETI NA QUADZIE – co nowego w 1.0.12
+
+SKOCZNIE
+- Poprawiony błąd: skok (spacja) w chwili przejeżdżania krawędzi skoczni zrzucał yetiego na ziemię pod skocznią (nad przepaścią prosto w dół). Teraz wybija z krawędzi.
+- Skok wciśnięty na skoczni nigdy nie wybija słabiej niż sama skocznia, zawsze trochę mocniej.
+
+PRZEGRZANIE (EGIPT)
+- Przegrzanie boli: quad szarpie i traci połowę prędkości, silnik gaśnie na 3 s i w tym czasie quad mocno hamuje aż do zatrzymania. Dym, iskry i napis PRZEGRZANIE!
+- Z górki silnik grzeje się dużo wolniej, pod górę szybciej (na rozbiegu do skoczni da się jechać na gazie).
+- Po upadku w przepaść silnik startuje ostudzony.
+
+
+YETI NA QUADZIE – co nowego w 1.0.11
+
+EGIPT: POPRAWKI
+- Upał grzeje wyraźnie mocniej: na pełnym gazie silnik przegrzewa się po ok. 4–5 s (start z cieplejszym silnikiem).
+- Cień palm już tylko powstrzymuje grzanie na gazie; żeby naprawdę ostudzić silnik, trzeba puścić gaz albo wjechać do oazy.
+- Wjazd do oazy podrywa przednie koło do góry i chlapie wodą; z gazem w wodzie łatwo jechać na jednym kole.
+
+
+YETI NA QUADZIE – co nowego w 1.0.10
+
+NOWA KRAINA: EGIPT
+- Pierwszy poziom: EGIPT I: KAIR (ok. 61 tys. px, w kampanii po Tatrach).
+- Upał: silnik grzeje się na gazie. Chłodzą go cień palm, oazy z wodą (ale woda trochę hamuje), puszczenie gazu i długie loty. Przegrzany silnik gaśnie na chwilę.
+- Podskoki na wydmach nie chłodzą silnika, liczy się dopiero dłuższy lot.
+- Nowi przeciwnicy: skarabeusze (zamiast owiec), wielbłądy (zamiast baranów), mumie (zamiast ceprów), skoczki pustynne (zamiast kozic), kamienne bloki (zamiast kłód).
+- Nowe tło: piramidy, wydmy, palmy, pustynne niebo; start przy namiocie, meta w Kawiarni Faraona.
+- Na poziomie: wydmy ze skarabeuszami, oazy, bazar z mumiami, dwa kanały ze skoczniami, wielka wydma z hopką, ruiny z blokami, 2 złote oscypki.
+
+EDYTOR
+- Q: oaza (malowana przeciągnięciem jak lód i zaspa).
+- F7: przełącza krainę poziomu (Tatry / Egipt). Własne obrazki do Egiptu można wrzucić do grafiki/egipt/ (skarabeusz, wielblad, mumia, skoczek).
+
+
+YETI NA QUADZIE – co nowego w 1.0.09
+
+DŁUŻSZY POZIOM TATRY II
+- Nowy fragment „Kulig na Gubałówkę” w środku poziomu Ferie u bacy: pagórki z owcami, zjazd po lodzie, barany, skocznia nad przepaścią, kozice z kłodami, szpaler ceprów i wielka hopka z Gubałówki.
+- Tatry II są teraz tak długie jak pozostałe (ok. 79 tys. px zamiast 36 tys.), medale i limit czasu wydłużone.
+
+OSIĄGNIĘCIA
+- 20 nowych osiągnięć (razem 50): poziomy yetiego, zakupy w jamie, super umiejętności, potrójne salto, jazda na jednym kole, dalekie skoki, punkty, oscypki, monety, długie poziomy Tatr.
+- Każde osiągnięcie daje teraz też exp: łatwe 100, średnie 250, trudne 500 (plus bonus z Medytacji).
+- Za osiągnięcia odebrane wcześniej exp dolicza się sam przy pierwszym uruchomieniu.
+- „Ani zadrapania” i podobne liczą życia z Siłowni, więc dodatkowe serca nie psują osiągnięcia.
+
+
+YETI NA QUADZIE – co nowego w 1.0.08
+
+JAMA YETI (zamiast garażu)
+- Trzy zakładki: WYGLĄD, QUAD i YETI. Zakładkę zmieniasz klawiszem Tab albo strzałkami na górnym wierszu.
+- Każda zakładka ma własne wnętrze: garderoba (wygląd), garaż bacy (quad) i jama yetiego (rozwój).
+- WYGLĄD i QUAD działają jak dawny garaż: kupujesz za monety.
+
+ROZWÓJ YETIEGO
+- Punkty z trasy zamieniają się w exp (wynik / 10). Pierwszy przejazd poziomu daje całość, kolejne tylko poprawę rekordu.
+- Każdy poziom yeti to punkt rozwoju do wydania w zakładce YETI. Reset punktów jest za darmo.
+- Cztery umiejętności po 6 stopni (1 punkt za stopień):
+  SIŁOWNIA – więcej żyć (do 6) i taranowanie baranów przy mniejszej prędkości.
+  DIETA – zaspy mniej hamują, lądowania mniej zwalniają, szybsze salto i większa tolerancja lądowania.
+  EDUKACJA – +10% monet za stopień (także wstecz, za wszystko, co już zarobiłeś) i magnes na oscypki.
+  MEDYTACJA – +10% expa za stopień (wstecz), spokojniejszy silnik w upale, dłuższa seria trików.
+- Zdolności specjalne (2 punkty, od 3. i 5. stopnia):
+  Twarda czaszka, Drugi oddech, Spadochron, Akrobata, Ściąga, Negocjator, Zen, Wewnętrzny spokój.
+- Super umiejętność (3 punkty, tylko jedna, po wymaksowaniu dwóch kategorii):
+  Siła gór, Wyrzutnia oscypków, Skóra mamuta, Nitro, Lewitacja, Oświecenie.
+  Używasz jej klawiszem E albo lewym Shiftem (na padzie R). Zmienisz to w Ustawieniach > Sterowanie.
+
+NOWE PUNKTY
+- Koniec punktów za samo kicanie. Skok daje punkty tylko ze skoczni (200, daleki 400) i za czyste lądowanie (100).
+- Seria: owce, salta, jazda na jednym kole, przeskoki nad ceprem i kozicą mnożą się x2, x3... do x5.
+- Salto 500, podwójne 1500, potrójne 3000.
+- Na mecie: 1000 za dojazd, medal (500 / 1000 / 2000), sekundy szybciej niż złoto (50 za sekundę), bez straty życia (1000), komplet oscypków (500). Rozpiska jest na ekranie wyniku.
+
+DŁUŻSZE POZIOMY
+- Tatry to teraz 4 długie poziomy (po ok. 2–3 minuty) zamiast 12 krótkich, z punktami kontrolnymi w miejscach łączenia:
+  TATRY I: ZAKOPANE, TATRY II: FERIE U BACY, TATRY III: W CHMURACH, TATRY IV: NA SZCZYT.
+- Nowy fragment: Turniej 4 skoczni – cztery coraz większe skocznie, oscypki wzdłuż toru lotu i kibice na mecie.
+- Cała gra chodzi trochę wolniej (85% dawnego tempa), trasy i skoki są takie same.
+
+EFEKTY
+- Nitro: płomień z rury, smugi i pomarańczowa poświata. Zwolniony czas: niebieski ekran i echo yetiego.
+- Lewitacja, Skóra mamuta i Siła gór mają własne aury, a Siła gór puszcza falę uderzeniową.
+
+INNE
+- Sama spacja to skok w górę, gaz + spacja to skok w dal.
+- Poziom 1: mróz. Zimny silnik ma mniej mocy i trzeba go rozgrzać gazem (termometr obok licznika).
+
+Znalazłeś błąd? Napisz, na którym poziomie i w którym miejscu. Najlepiej wyślij zrzut ekranu z licznikiem FPS (klawisz F3).
