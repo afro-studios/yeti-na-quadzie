@@ -24,6 +24,8 @@ import sys
 
 import pygame
 
+import swieta
+
 # ---------------------------------------------------------------- ustawienia
 W, H = 960, 540          # rozmiar ekranu gry
 FPS = 60
@@ -327,6 +329,8 @@ def _yeti_cialo(s, P, t, v):
         poly(s, (250, 200, 40), arcp(*P(8, -102), 22, math.pi * 1.0, math.pi * 2.0, 14))
         pygame.draw.line(s, (232, 53, 43), P(8, -123), P(8, -103), 5)
         pygame.draw.line(s, O, P(-15, -102), P(31, -102), 4)
+    elif swieta.jest():                                    # święta: czapka Mikołaja (zamiast kasku)
+        swieta.czapka(s, *P(8, -101), 19)
     ell(s, WYGLAD["twarz"], *P(15, -97), 12, 11)           # twarz
     ell(s, (255, 255, 255), *P(12, -100), 4, 4.4)
     ell(s, (255, 255, 255), *P(21, -100), 4, 4.4)

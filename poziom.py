@@ -23,6 +23,9 @@ Format pliku (wersja 1):
 Opcjonalnie "platformy": [{"x0", "y0", "x1", "y1", "winda": {"dy": 200, "okres": 4}?}]:
 deski nad terenem, na które wjeżdża się z góry (od dołu przejeżdża się przez nie).
 "winda" porusza platformę w górę o dy i z powrotem w rytmie okres sekund.
+Opcjonalnie obiekt "sekret" (1.0.16): ukryte wejście do tajnego poziomu, np.
+  {"typ": "sekret", "x": .., "o": 376, "poziom": "sekret_jaskinia_muflona.json", "nazwa": "JASKINIA MUFLONA"}
+  (plik leży w poziomy/sekrety/). "meta_muflon": true – zamiast schroniska na mecie muflon w fotelu.
 Opcjonalnie "oaza_hamowanie": jak mocno woda oazy hamuje na tym poziomie (domyślnie 0.5).
 Opcjonalnie "medale": {"zloto": s, "srebro": s, "braz": s}: czasy na medale
 (bez nich liczone z limitu czasu: 45%, 65% i 85%).
@@ -37,13 +40,18 @@ import pygame
 
 import grafiki as gr
 import kraina as kr
+import swieta
 import yeti_na_quadzie as yq
 from yeti_na_quadzie import H, O, RED, YEL, ICE_TXT, ORANGE, W, arcp, ell, poly, rrect, thick, txt
 
 FORMAT = 1
-TYPY_OBIEKTOW = ("owca", "baran", "oscypek", "zloty", "kloda", "checkpoint", "drzewo", "cepr", "kozica")
+TYPY_OBIEKTOW = ("owca", "baran", "oscypek", "zloty", "kloda", "checkpoint", "drzewo", "cepr", "kozica", "sekret")
+SEKRET_ZASIEG_X, SEKRET_ZASIEG_Y = 55, 80   # 1.0.16: ukryte wejście łapie się, gdy quad przejedzie tuż obok
+PIERD_CO = 2.4                      # muflon w fotelu (meta tajnego poziomu): co tyle sekund pierdzi
+PIERD_ZASIEG = 1100                 # ...gdy yeti jest bliżej niż tyle px
 GLEBOKOSC_PRZEPASCI = 2000          # o tyle niżej jest „dno” przepaści
-SPADEK_MAX = 2500                   # 1.0.16: spadek w jednym locie większy niż tyle px = upadek w przepaść
+# 1.0.16: wycofana reguła „spadek o ponad 2500 px = przepaść” – zabijała przy zwykłych długich zjazdach i skokach.
+# Pod chmurami Tatr III pilnuje tego tylko klucz "dno" w pliku poziomu.
                                     # (pod platformami Tatr III teren jest ~70 000 px niżej; najdłuższy zwykły lot spada ~1200 px)
 ZOOM = 1.3                          # oddalenie kamery: świat widać 1,3 raza szerzej niż ekran 960×540
 KAMERA_X = 280 * ZOOM               # tyle pikseli świata widać za yetim (na postoju)
@@ -411,8 +419,8 @@ def oscypek_surface(zloty=False):
 
 def cepr_surface():
     """Cepr na sankach, zjeżdża w lewo prosto na yetiego. (obrazek, punkt na ziemi)"""
-    s = pygame.Surface((90, 90), pygame.SRCALPHA)
-    ox, oy = 45, 82
+    s = pygame.Surface((90, 112), pygame.SRCALPHA)   # 1.0.16: wyżej miejsce na czapkę
+    ox, oy = 45, 104
 
     def P(x, y):
         return (ox + x, oy + y)
@@ -426,8 +434,11 @@ def cepr_surface():
     thick(s, O, P(10, -48), P(20, -68), 9)
     thick(s, (225, 60, 70), P(10, -48), P(20, -68), 5)
     ell(s, (250, 214, 180), *P(2, -64), 11, 11)                                   # głowa
-    yq.poly(s, (60, 110, 200), [P(-10, -66), P(-8, -76), P(2, -80), P(12, -76), P(14, -66)])  # czapka
-    ell(s, (255, 255, 255), *P(2, -82), 5, 5)                                     # pompon
+    if swieta.jest():                                                             # święta: czapka Mikołaja
+        swieta.czapka(s, *P(2, -63), 17, kier=1)
+    else:
+        yq.poly(s, (60, 110, 200), [P(-10, -66), P(-8, -76), P(2, -80), P(12, -76), P(14, -66)])  # czapka
+        ell(s, (255, 255, 255), *P(2, -82), 5, 5)                                 # pompon
     ell(s, (255, 255, 255), *P(-4, -64), 3, 3.4, False)                           # przerażone oczy
     ell(s, (255, 255, 255), *P(4, -64), 3, 3.4, False)
     ell(s, (0, 0, 0), *P(-5, -64), 1.4, 1.4, False)
@@ -562,6 +573,15 @@ class PoziomGra(yq.Game):
         self.logs = [{"x": o["x"], "w": o.get("w", 60)} for o in ob if o["typ"] == "kloda"]
         self.cps = sorted(o["x"] for o in ob if o["typ"] == "checkpoint")
         self.trees = [o["x"] for o in ob if o["typ"] == "drzewo"]
+        self.sekrety = [dict(o) for o in ob if o["typ"] == "sekret" and o.get("poziom")]   # 1.0.16: ukryte wejścia
+        self.sekret = None
+        self.muflon = bool(d.get("meta_muflon"))
+        self.pierd_t, self.pierdy = 1.0, []                            # muflon: licznik i chmurki
+        if self.muflon and self.snd.ok and "pierd" not in self.snd.s:
+            try:
+                self.snd.s["pierd"] = self.snd.make(95, 38, .7, "saw", .45)
+            except Exception:
+                pass
         self.plat = d.get("platformy", [])
         self.wybuch = None
         self.tylko_teren = False
@@ -590,7 +610,7 @@ class PoziomGra(yq.Game):
         self.min_x = sx                 # najdalej na lewo
         self.nagranie = []              # przejazd do ducha: [x, y, kąt] co 1/30 s
         self.Y = {"x": float(sx), "y": 0.0, "v": 0.0, "vy": 0.0, "air": False, "ang": 0.0, "wh": 0.0, "airT": 0.0}
-        self.Y["y"] = self.h(sx)
+        self.Y["y"] = self.y_startu(sx)
         self.time = 0.0
         self.combo, self.comboT = 0, 0.0
         self.pops, self.parts = [], []
@@ -859,6 +879,8 @@ class PoziomGra(yq.Game):
             elif self.quad.get("zen") and self.Y["air"] and self.salto.get("kreci"):
                 dt *= ZEN_TEMPO
         super().tick(dt)
+        if self.muflon:
+            self.update_muflon(dt)
         if self.st == "over" and getattr(self, "wybuch", None):
             self.update_wybuch(dt)
         Y, T = self.Y, self.T
@@ -958,7 +980,7 @@ class PoziomGra(yq.Game):
         if self.lives <= 0:
             self.koniec(powod)
             return
-        Y.update(x=float(self.cp), y=self.h(self.cp), v=SCIAGA_V if self.quad.get("sciaga") else 0.0,
+        Y.update(x=float(self.cp), y=self.y_startu(self.cp), v=SCIAGA_V if self.quad.get("sciaga") else 0.0,
                  vy=0.0, air=False, ang=0.0)
         self.kola.update(p=0.0, w=0.0, t=0.0, baza=0.0)
         self.salto_x_max = min(getattr(self, "salto_x_max", -1e9), self.cp)   # po powrocie do punktu salta znów się liczą
@@ -1351,6 +1373,12 @@ class PoziomGra(yq.Game):
         return self.kraina == "egipt" and (any(abs(t - x) < CIEN_ZASIEG for t in self.trees)
                                            or self.w_srodku_grobowca(x))         # 1.0.16: w grobowcu chłodno (na dachu nie)
 
+    def y_startu(self, x):
+        """Start i punkt kontrolny w jaskini/grobowcu: na podłodze w środku, a nie na dachu (1.0.16)."""
+        if getattr(self, "grobowce", ()) and self.w_grobowcu(x):
+            return self.T.h(x)
+        return self.h(x)
+
     def w_srodku_grobowca(self, x):
         if not self.w_grobowcu(x):
             return False
@@ -1605,15 +1633,6 @@ class PoziomGra(yq.Game):
             self.fall()
             if self.st != "play":
                 return
-        if Y["air"]:                                                   # spadanie w otchłań (np. pod platformami)
-            self.szczyt_lotu = min(getattr(self, "szczyt_lotu", None) or Y["y"], Y["y"])
-            if Y["y"] - self.szczyt_lotu > SPADEK_MAX:
-                self.szczyt_lotu = None
-                self.fall()
-                if self.st != "play":
-                    return
-        else:
-            self.szczyt_lotu = None
         for f in self.gold:                                            # złote oscypki
             if not f["got"]:
                 fy = self.T.surface(f["x"]) - f["o"]
@@ -1622,6 +1641,12 @@ class PoziomGra(yq.Game):
                     self.score += ZLOTY_PKT
                     self.pop("ZŁOTY OSCYPEK!", f["x"], fy - 30, YEL)
                     self.snd.play("win")
+        for s_ in self.sekrety:                                        # 1.0.16: ukryte wejście do tajnego poziomu
+            sy = self.T.surface(s_["x"]) - s_.get("o", 0)
+            if abs(s_["x"] - Y["x"]) < SEKRET_ZASIEG_X and abs(sy - Y["y"]) < SEKRET_ZASIEG_Y:
+                self.sekret, self.st = s_, "sekret"
+                self.snd.play("win")
+                return
         self.update_ceprzy(dt)
         if self.st != "play":
             return
@@ -1963,6 +1988,8 @@ class PoziomGra(yq.Game):
         cx, cy = self.sp(x, self.T.surface(x))                         # schronisko na mecie
         if self.kraina == "egipt":
             return kr.draw_meta(self, scr, cx, cy)
+        if self.muflon:
+            return self.draw_muflon(scr, cx, cy)
         if self.schronisko_img is not None:
             img = self.schronisko_img
             scr.blit(img, (cx - img.get_width() / 2, cy - img.get_height() + 6))
@@ -1982,6 +2009,135 @@ class PoziomGra(yq.Game):
         pygame.draw.rect(scr, O, (cx + 96, cy - 200, 5, 200))
         poly(scr, RED, [(cx + 101, cy - 200), (cx + 161, cy - 186), (cx + 101, cy - 172)])
         txt(scr, "META", cx + 128, cy - 220, 26, YEL)
+
+    # ---- muflon w fotelu (meta tajnego poziomu „Jaskinia muflona”)
+    def update_muflon(self, dt):
+        blisko = abs(self.Y["x"] - self.meta) < PIERD_ZASIEG
+        self.pierd_t -= dt
+        if blisko and self.pierd_t <= 0 and self.st in ("play", "done"):
+            mocny = self.st == "done" and not getattr(self, "pierd_meta", False)
+            self.pierd_meta = self.pierd_meta if hasattr(self, "pierd_meta") else False
+            if self.st == "done":
+                self.pierd_meta = True
+            self.pierd_t = PIERD_CO * random.uniform(.7, 1.3)
+            x0, y0 = self.meta - 50, self.T.surface(self.meta) - 70   # spod ogona, w tył fotela
+            for k in range(14 if mocny else 7):
+                self.pierdy.append([x0 + random.uniform(-10, 30), y0 + random.uniform(-10, 10),
+                                    -random.uniform(30, 170) * (1.6 if mocny else 1), random.uniform(-90, -20),
+                                    random.uniform(10, 18), 0.0])
+            self.pop(random.choice(("PRRRT!", "PFFFT!", "BRRRAP!", "PYK!")) if not mocny else "PRRRRRRRT!",
+                     x0 - 20, y0 - 80, (150, 200, 80))
+            self.snd.play("pierd")
+            self.shake = max(self.shake, 4 if mocny else 1.5)
+        for c in self.pierdy:
+            c[0] += c[2] * dt
+            c[1] += c[3] * dt
+            c[2] *= 1 - min(1, dt * 1.2)
+            c[4] += dt * 26
+            c[5] += dt
+        self.pierdy = [c for c in self.pierdy if c[5] < 2.2]
+
+    def draw_muflon(self, scr, cx, cy):
+        """Salon muflona: kominek, dywan, fotel i muflon, który pierdzi w fotel."""
+        t = self.clock
+        # dywan i kominek
+        ell(scr, (150, 44, 52), cx - 20, cy + 2, 190, 14)
+        ell(scr, (196, 150, 70), cx - 20, cy + 2, 150, 9, False)
+        kx = cx - 230
+        rrect(scr, (120, 112, 110), kx - 70, cy - 150, 140, 150, 6)
+        rrect(scr, (90, 84, 82), kx - 84, cy - 166, 168, 22, 5)
+        rrect(scr, (30, 22, 20), kx - 42, cy - 92, 84, 92, 18)
+        for k in range(3):                                             # ogień
+            fx = kx - 22 + k * 22
+            hgt = 34 + 10 * math.sin(t * 9 + k * 2)
+            poly(scr, (255, 140, 40), [(fx - 12, cy - 4), (fx, cy - 4 - hgt), (fx + 12, cy - 4)], ol=False)
+            poly(scr, (255, 222, 90), [(fx - 6, cy - 4), (fx, cy - 4 - hgt * .55), (fx + 6, cy - 4)], ol=False)
+        rrect(scr, (236, 214, 170), cx - 80, cy - 290, 160, 30, 6)    # tabliczka
+        txt(scr, "U MUFLONA", cx, cy - 275, 18, (120, 70, 40))
+        # fotel
+        rrect(scr, (140, 30, 40), cx - 70, cy - 190, 140, 150, 30)    # oparcie
+        rrect(scr, (170, 44, 54), cx - 92, cy - 96, 46, 70, 14)       # podłokietniki
+        rrect(scr, (170, 44, 54), cx + 46, cy - 96, 46, 70, 14)
+        rrect(scr, (156, 36, 46), cx - 62, cy - 70, 124, 44, 12)      # siedzisko
+        for lx in (cx - 78, cx + 70):
+            pygame.draw.rect(scr, (80, 50, 30), (lx, cy - 28, 8, 28))
+        # muflon: rudobrązowy, z jasną łatą na boku, białym pyskiem i zawiniętymi rogami
+        RUDY, CIEMNY, LATA, BIEL = (156, 88, 50), (88, 54, 38), (232, 214, 184), (246, 242, 234)
+        oddech = math.sin(t * 2) * 2
+        rrect(scr, (120, 80, 50), cx + 70, cy - 40, 70, 40, 10)        # pufa pod kopyta
+        for nx, ny in ((-10, 0), (14, 4)):                             # nogi wyciągnięte na pufę
+            thick(scr, O, (cx + nx, cy - 62), (cx + 100 + nx * .3, cy - 52 + ny), 15)
+            thick(scr, RUDY, (cx + nx, cy - 62), (cx + 100 + nx * .3, cy - 52 + ny), 10)
+            thick(scr, BIEL, (cx + 84 + nx * .3, cy - 54 + ny), (cx + 100 + nx * .3, cy - 52 + ny), 10)
+            ell(scr, (40, 32, 28), cx + 108 + nx * .3, cy - 52 + ny, 9, 8)          # kopyto
+        ell(scr, RUDY, cx - 4, cy - 92 - oddech, 50, 38)               # tułów
+        ell(scr, LATA, cx - 18, cy - 98 - oddech, 22, 14, False)       # jasna łata na boku (jak u muflona)
+        ell(scr, BIEL, cx + 6, cy - 66 - oddech, 34, 12, False)        # biały brzuch
+        poly(scr, CIEMNY, [(cx + 14, cy - 128 - oddech), (cx + 44, cy - 118 - oddech), (cx + 40, cy - 84 - oddech),
+                           (cx + 18, cy - 92 - oddech)])                # ciemna grzywa na piersi
+        thick(scr, O, (cx + 30, cy - 96), (cx + 74, cy - 104), 14)    # przednia noga z kubkiem
+        thick(scr, RUDY, (cx + 30, cy - 96), (cx + 74, cy - 104), 9)
+        rrect(scr, (240, 240, 235), cx + 70, cy - 124, 18, 22, 4)
+        for k in range(2):                                             # para z herbaty
+            pygame.draw.arc(scr, (230, 236, 245), (cx + 72 + k * 6, cy - 150 - 6 * math.sin(t * 3 + k), 8, 18), 0, math.pi, 2)
+        hx, hy = cx + 26, cy - 152 - oddech                           # głowa z profilu, pyskiem w prawo
+        thick(scr, O, (cx + 14, cy - 112 - oddech), (hx - 2, hy + 8), 30)   # szyja
+        thick(scr, CIEMNY, (cx + 14, cy - 112 - oddech), (hx - 2, hy + 8), 24)
+        poly(scr, RUDY, [(hx - 18, hy - 16), (hx + 10, hy - 20), (hx + 46, hy + 4), (hx + 50, hy + 16),
+                         (hx + 34, hy + 22), (hx - 6, hy + 18), (hx - 22, hy + 4)])
+        ell(scr, BIEL, hx + 40, hy + 13, 13, 9)                        # biały pysk
+        pygame.draw.circle(scr, O, (int(hx + 49), int(hy + 9)), 3)    # nozdrze
+        pygame.draw.arc(scr, O, (hx + 30, hy + 12, 16, 10), math.pi * 1.15, math.pi * 1.85, 2)   # zadowolony uśmiech
+        ell(scr, BIEL, hx + 12, hy - 6, 7, 6, False)                   # oko: przymknięte, błogie
+        pygame.draw.circle(scr, O, (int(hx + 14), int(hy - 5)), 3)
+        if (t % 4) < 3.6:
+            pygame.draw.line(scr, O, (hx + 4, hy - 9), (hx + 20, hy - 7), 3)
+        poly(scr, RUDY, [(hx - 12, hy - 4), (hx - 30, hy - 14), (hx - 16, hy - 18)])   # ucho
+        # róg: gruby, karbowany, zawija się od czubka głowy w tył, w dół i do przodu pod ucho
+        c0x, c0y = hx - 16, hy - 4
+        pkt = []
+        n = 26
+        for k in range(n + 1):
+            u = k / n
+            th = math.radians(-70 - 300 * u)
+            r = 26 - 13 * u
+            pkt.append((c0x + r * math.cos(th), c0y + r * math.sin(th), 11 - 6 * u))
+        for x_, y_, w_ in pkt:
+            pygame.draw.circle(scr, O, (int(x_), int(y_)), int(w_ + 2))
+        for x_, y_, w_ in pkt:
+            pygame.draw.circle(scr, (214, 192, 150), (int(x_), int(y_)), int(w_))
+        for k in range(2, n, 3):                                       # karby
+            x_, y_, w_ = pkt[k]
+            th = math.radians(-70 - 300 * k / n)
+            dx, dy = math.cos(th), math.sin(th)
+            pygame.draw.line(scr, (150, 126, 90), (x_ - dx * w_ * .8, y_ - dy * w_ * .8), (x_ + dx * w_ * .8, y_ + dy * w_ * .8), 2)
+        # chmurki
+        for c in self.pierdy:
+            a = max(0, 1 - c[5] / 2.2)
+            px, py = self.sp(c[0], c[1])
+            r_ = int(c[4])
+            s_ = pygame.Surface((2 * r_ + 2, 2 * r_ + 2), pygame.SRCALPHA)
+            pygame.draw.circle(s_, (150, 196, 70, int(170 * a)), (r_ + 1, r_ + 1), r_)
+            pygame.draw.circle(s_, (190, 225, 110, int(120 * a)), (r_ - r_ // 3, r_ - r_ // 3), max(1, r_ // 2))
+            scr.blit(s_, (px - r_, py - r_))
+
+    def draw_sekrety(self, scr):
+        """Ukryte wejścia: ciemna szczelina w skale albo w lodzie, czasem coś w niej błyśnie."""
+        for s_ in self.sekrety:
+            px, py = self.sp(s_["x"], self.T.surface(s_["x"]) - s_.get("o", 0))
+            if not -80 < px < W + 80:
+                continue
+            pts = [(px - 30, py + 2), (px - 22, py - 30), (px - 8, py - 44), (px + 6, py - 52), (px + 18, py - 38),
+                   (px + 28, py - 20), (px + 32, py + 2)]
+            pygame.draw.polygon(scr, (22, 26, 36), pts)
+            pygame.draw.polygon(scr, (90, 104, 128), pts, 3)
+            for k in range(3):                                         # pęknięcia wokół
+                pygame.draw.line(scr, (90, 104, 128), (px - 22 + k * 22, py - 30 - k * 8),
+                                 (px - 36 + k * 30, py - 50 - k * 10), 2)
+            if (self.clock + s_["x"] * .001) % 3 < .35:                # błysk w środku
+                pygame.draw.circle(scr, (255, 236, 140), (int(px + 2), int(py - 22)), 4)
+                pygame.draw.line(scr, (255, 236, 140), (px - 6, py - 22), (px + 10, py - 22), 2)
+                pygame.draw.line(scr, (255, 236, 140), (px + 2, py - 30), (px + 2, py - 14), 2)
 
     def podpowiedz_teraz(self):
         """Podpowiedź (samouczek), w której zasięgu jest teraz yeti."""
@@ -2086,6 +2242,7 @@ class PoziomGra(yq.Game):
 
     def draw_extra(self, scr):
         self.draw_platformy(scr)
+        self.draw_sekrety(scr)
         self.draw_tablice(scr)
         egipt = self.kraina == "egipt"
         if egipt:
@@ -2524,6 +2681,6 @@ class PoziomGra(yq.Game):
         d = Y["x"] - self.meta
         if self.st == "play":
             if d > META_ZASIEG:
-                txt(scr, "ZAWRÓĆ DO SCHRONISKA!", W / 2, 130, 24, ORANGE)
+                txt(scr, "ZAWRÓĆ DO MUFLONA!" if self.muflon else "ZAWRÓĆ DO SCHRONISKA!", W / 2, 130, 24, ORANGE)
             elif d > -700 and abs(Y["v"]) >= META_PREDKOSC:
-                txt(scr, "HAMUJ PRZY SCHRONISKU!", W / 2, 130, 24, ORANGE)
+                txt(scr, "HAMUJ PRZY MUFLONIE!" if self.muflon else "HAMUJ PRZY SCHRONISKU!", W / 2, 130, 24, ORANGE)

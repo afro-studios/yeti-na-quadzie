@@ -1,6 +1,18 @@
 YETI NA QUADZIE – co nowego w 1.0.16
 
+DWÓCH GRACZY (nowy tryb, menu główne)
+- Podzielony ekran na jednym komputerze: gracz 1 na górze, gracz 2 na dole, ta sama trasa, wyścig do schroniska. Wybierasz dowolny poziom (także odkryte sekrety).
+- Gracz 1: A/D, W lub spacja skok, S salto, E super umiejętność. Gracz 2: strzałki (↑ skok, ↓ salto), prawy Ctrl super. Pad steruje graczem 2 (drugi pad graczem 1).
+- Przed jazdą GARAŻ DWÓCH GRACZY: każdy gracz wpisuje swoją nazwę (pad: gotowe nazwy) i wybiera model quada, kolor quada, szalik, skin, proporczyk, ślad i części w slotach – spośród tego, co jest kupione w garażu (niebieski quad zawsze dostępny). Wybór działa tylko w tym trybie i nie zmienia Twojego garażu. Gra pamięta go do wyjścia z gry. Obaj gotowi = start. Po wyścigu TAB wraca do garażu.
+- Oba quady mają ulepszenia i rozwój yetiego z Twojego zapisu. Tryb nie zapisuje rekordów ani duchów.
+
+ŚWIĘTA (od 1 grudnia do 6 stycznia)
+- Choinka z lampkami i prezentami w menu, girlanda nad menu, napis WESOŁYCH ŚWIĄT.
+- Cepry, mumie i yeti (gdy nie ma kasku) w czapkach Mikołaja. Po 6 stycznia wszystko wraca do zwykłego wyglądu.
+
 NOWY POZIOM
+- TATRY: DOLINA KOŚCIELISKA – nowy, łatwiejszy poziom zaraz po samouczku: polana, kłody, lodowy potok, Jaskinia Mroźna, skocznie nad potokiem, cepry na Hali Pisanej, kładki i podjazd na Halę Ornak.
+- SEKRETY: ukryte wejścia na trasie prowadzą do tajnych poziomów. Pierwszy schował się w Dolinie Kościeliskiej... (podpowiedź: dach jaskini). Odkryte sekrety są w WYBORZE POZIOMU. 2 nowe osiągnięcia.
 - Dolina Nilu dłuższa o 12 km (ok. 10 s jazdy): nowy odcinek wydm w wodzie przed końcówką z mumiami. Są na nim palmy, 3 stada owiec, 2 wielbłądy, 3 skoczki, złoty oscypek nad skoczkiem i 4 punkty kontrolne.
 - Egipt III: Dolina Królów (autor). Dwie drogi przez grobowiec: dołem w środku albo górą po dachu, gdzie leży złoty oscypek.
 
@@ -25,7 +37,7 @@ DARY W BEZ KOŃCA (nowość)
 POPRAWKI BŁĘDÓW
 - Jama yeti nie wywala gry, gdy przy pierwszej wizycie (podpowiedź o wyposażeniu) czeka też zlecenie do odebrania. Kursor zostawał na wierszu, którego na tablicy zleceń nie było.
 - Z ankiet: osiągnięcie „Baca w szoku” wymaga teraz wszystkich owiec z poziomu w Tatrach (samouczek z 5 owcami się nie liczy).
-- Z ankiet: w Tatrach III nie da się już spaść pod platformy i wdrapać skokami po zboczu w dole, omijając platformy. Spadek w jednym locie o ponad 2500 px albo zjazd poniżej dna poziomu (nowy klucz "dno" w pliku poziomu) to upadek w przepaść.
+- Tatry III W chmurach: platformy, z których skacze się na wyższą deskę, są przedłużone pod następną, więc nieudany skok ląduje z powrotem na niższej. Zjazd w dolinę pod chmurami (ze złotym oscypkiem na dole) zostaje jak był.
 - Z ankiet: nowa opcja USTAWIENIA > OBRAZ: OSTRY (PIKSELE) / GŁADKI. Domyślnie ostry: na monitorach, gdzie gra powiększa obraz o niecałkowitą wielkość (np. 1440p), nie ma już rozmycia.
 - Skok tuż przed przepaścią (1–5 px przed krawędzią) nie zabiera już życia. Nachylenie przy krawędzi liczyło się z dna przepaści, przez co skok był za słaby, a lądowanie na samym brzegu po drugiej stronie wyrzucało quada w dół. To był ten błąd „2 px łapie, 4–6 nie”.
 - Salta w miejscu nie dają punktów: salto liczy się po skoku min. 150 px do przodu i z lądowaniem dalej niż poprzednie zaliczone (napis „Salto w miejscu: bez punktów”).

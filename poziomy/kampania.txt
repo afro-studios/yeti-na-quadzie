@@ -1,6 +1,7 @@
 # Kolejność poziomów w demie (jedna nazwa pliku w linii)
 # Długie poziomy są sklejane z części (poziomy/czesci) skryptem laczenie_poziomow.py
 poziom_0_samouczek.json
+poziom_1_tatry_koscieliska.json
 poziom_1_tatry_zakopane.json
 poziom_2_tatry_ferie.json
 poziom_3_tatry_chmury.json

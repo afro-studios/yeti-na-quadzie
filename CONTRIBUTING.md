@@ -37,6 +37,7 @@ Wysyłając pull request, zgadzasz się, że Twoja zmiana może trafić do gry i
 - **Optymalizacja:** napisz w PR, ile FPS było przed zmianą i ile po, na którym poziomie i w którym miejscu (F3 w grze).
 - **Dźwięk:** muzyka powstaje w `gen_muzyka.py`. Własne nagrania wrzucaj jako `.ogg`, najlepiej krótkie i zapętlone, i najpierw zapytaj o format.
 - **Poziomy:** edytuj w edytorze (`python yeti_edytor.py`), a nie ręcznie w JSON-ie. Długie poziomy Tatr składają się z części w `poziomy/czesci/`.
+- **Dwóch graczy:** jeśli zmieniasz jazdę, HUD albo garaż, sprawdź też tryb na dwóch graczy (`dwoch_graczy.py`), bo korzysta z tego samego kodu.
 - **Teksty w grze:** jeśli dodajesz nowy napis, dopisz go też do `teksty/en.json`.
 - Kod i komentarze piszemy po polsku, tak jak reszta gry.
 

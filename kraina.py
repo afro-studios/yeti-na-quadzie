@@ -16,6 +16,7 @@ import random
 import pygame
 
 import grafiki as gr
+import swieta
 import yeti_na_quadzie as yq
 from yeti_na_quadzie import O, RED, YEL, arcp, ell, poly, rrect, thick, txt
 
@@ -91,8 +92,8 @@ def wielblad_surface():
 
 def mumia_surface():
     """Mumia z wyciągniętymi rękami, sunie w lewo na yetiego (zamiast cepra). (obrazek, punkt na ziemi)"""
-    s = pygame.Surface((90, 90), pygame.SRCALPHA)
-    ox, oy = 45, 82
+    s = pygame.Surface((90, 112), pygame.SRCALPHA)   # 1.0.16: wyżej miejsce na czapkę
+    ox, oy = 45, 104
     banda, cien = (236, 226, 196), (176, 162, 128)
 
     def P(x, y):
@@ -113,6 +114,8 @@ def mumia_surface():
         pygame.draw.line(s, cien, P(-11, -76 + j * 6), P(11, -74 + j * 6), 2)
     ell(s, (40, 220, 120), *P(-6, -71), 3, 2.4, False)                            # świecące oczy
     ell(s, (40, 220, 120), *P(3, -71), 3, 2.4, False)
+    if swieta.jest():                                                             # święta: mumia też w czapce
+        swieta.czapka(s, *P(0, -71), 16, kier=1)
     return s, (ox, oy)
 
 

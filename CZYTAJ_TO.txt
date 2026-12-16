@@ -9,7 +9,7 @@ Linux: przez Wine (wine YetiDemo.exe). Mac: na razie brak.
 
 Sterowanie: strzałki/WASD, spacja skok, w powietrzu strzałka w dół salto.
 Esc/P pauza, M dźwięk, G duch, F pełny ekran. Pełny opis: menu > JAK GRAĆ.
-Nowość w 1.0.16: nowy poziom EGIPT III: DOLINA KRÓLÓW, dłuższa Dolina Nilu, wybuchy quada, dary w BEZ KOŃCA, szybsza lawina, ostry obraz (USTAWIENIA > OBRAZ) i poprawki z ankiet. Wcześniej: modele quadów i wyposażenie, Dolina Nilu, zlecenia bacy, wyzwanie dnia, bezpieczniejsze zapisy, tryb BEZ KOŃCA z lawiną, kraina Egipt.
+Nowość w 1.0.16: tryb DWÓCH GRACZY (podzielony ekran, każdy wybiera swojego quada), świąteczne menu i czapki Mikołaja, łatwy poziom TATRY: DOLINA KOŚCIELISKA z ukrytym sekretem, nowy poziom EGIPT III: DOLINA KRÓLÓW, dłuższa Dolina Nilu, wybuchy quada, dary w BEZ KOŃCA, szybsza lawina, ostry obraz (USTAWIENIA > OBRAZ) i poprawki z ankiet. Wcześniej: modele quadów i wyposażenie, Dolina Nilu, zlecenia bacy, wyzwanie dnia, bezpieczniejsze zapisy, tryb BEZ KOŃCA z lawiną, kraina Egipt.
 
 PO GRANIU odeślij nam z folderu gry:
   - yeti_dziennik.csv  (zapis każdej próby, tworzy się sam)

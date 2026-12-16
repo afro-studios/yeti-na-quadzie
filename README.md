@@ -49,6 +49,8 @@ Esc/P pauza, M dźwięk, G duch, F pełny ekran, F3 licznik FPS. Pełny opis jes
 | `zlecenia.py` | zlecenia bacy w Jamie Yeti |
 | `kraina.py` | krainy (Tatry, Egipt): wygląd świata i przeciwnicy |
 | `duch_kod.py` | zapis ducha w małym rozmiarze |
+| `dwoch_graczy.py` | dwóch graczy na podzielonym ekranie |
+| `swieta.py` | świąteczne dekoracje |
 | `wersja_demo.py`, `demo.json.wzor` | wersja demo (włącza się, gdy obok gry leży `demo.json`) |
 | `sterowanie.py` | klawiatura, pad, zmiana klawiszy |
 | `efekty.py`, `ekran.py`, `grafiki.py` | efekty wizualne, skalowanie ekranu, rysunki |
@@ -56,7 +58,7 @@ Esc/P pauza, M dźwięk, G duch, F pełny ekran, F3 licznik FPS. Pełny opis jes
 | `jezyk.py`, `teksty/` | tłumaczenia (`en.json`, `szablon.json` dla nowych języków) |
 | `dziennik.py` | zapis każdej próby do `yeti_dziennik.csv` (dane z testów) |
 | `gen_muzyka.py` | generator muzyki chiptune |
-| `poziomy/` | poziomy w JSON, kolejność w `kampania.txt` |
+| `poziomy/` | poziomy w JSON, kolejność w `kampania.txt`; `poziomy/czesci/` to fragmenty długich poziomów, `poziomy/sekrety/` ukryte poziomy |
 | `czcionki/` | czcionka Titan One (licencja OFL w `OFL_TitanOne.txt`) |
 
 ## Chcesz pomóc?

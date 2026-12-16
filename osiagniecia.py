@@ -291,6 +291,11 @@ LISTA += [
          lambda d, g, i: _ukonczony(d, "poziom_4_tatry_giewont.json")),
     _ach("ACH_DLUGI_BEZ_STRAT", "Maraton bez zadrapania", "Ukończ długi poziom Tatr bez straty życia", ("meta",),
          lambda d, g, i: bool(g.dane.get("czesci")) and g.lives >= getattr(g, "zycia_start", 3)),
+    # 1.0.16: sekrety
+    _ach("ACH_MUFLON", "Gość muflona", "Znajdź ukryte wejście do jaskini muflona", ("start", "meta"),
+         lambda d, g, i: "sekret_jaskinia_muflona.json" in (d.zapis.get("sekrety") or [])),
+    _ach("ACH_HERBATKA", "Herbatka u muflona", "Dojedź do muflona w fotelu i nie zemdlej", ("meta", "start"),
+         lambda d, g, i: bool(d.zapis.get("poziomy", {}).get("sekret_jaskinia_muflona.json", {}).get("ukonczony"))),
 ]
 
 # exp za odebranie osiągnięcia: łatwe 100, średnie 250, trudne 500

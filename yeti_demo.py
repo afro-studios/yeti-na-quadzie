@@ -48,6 +48,8 @@ import sterowanie
 import gen_muzyka
 import osiagniecia as os_
 import poziom as pz
+import dwoch_graczy
+import swieta
 import yeti_na_quadzie as yq
 from yeti_na_quadzie import H, ICE_TXT, ORANGE, W, YEL, rrect, txt
 
@@ -68,6 +70,8 @@ BLAD = os.path.join(KATALOG, "yeti_blad.txt")
 ODLICZANIE = 2.1                       # 3, 2, 1 po 0,7 s
 POKAZ_TEST = False                     # pozycja TEST: PLATFORMY w menu (platformy są już w kampanii)
 TEST_PLIK = os.path.join(POZIOMY, "test", "test_platformy.json")
+SEKRETY = os.path.join(POZIOMY, "sekrety")   # 1.0.16: tajne poziomy (wejście ukryte na trasie)
+SEKRET_INTRO = 2.6                           # tyle sekund plansza „ODKRYŁEŚ SEKRET!” przed startem
 BIALY = (255, 255, 255)
 SZARY = (159, 195, 227)
 DEWELOPER = False                      # wersja deweloperska (yeti_dev.py): FPS, nakładka z fizyką, menu DEWELOPER
@@ -147,6 +151,16 @@ class Demo:
     def __init__(self, zapis=None):
         self.poziomy = wersja_demo.poziomy(lista_poziomow())          # w demie tylko poziomy z demo.json
         self.dane = [pz.wczytaj(p) for p in self.poziomy]
+        self.sekrety = {}                                             # 1.0.16: tajne poziomy {plik: dane}
+        if os.path.isdir(SEKRETY):
+            for n in sorted(os.listdir(SEKRETY)):
+                if n.endswith(".json"):
+                    try:
+                        self.sekrety[n] = pz.wczytaj(os.path.join(SEKRETY, n))
+                    except Exception as e:
+                        print("UWAGA: zły plik sekretu", n, e)
+        self.sekret_plik = None
+        self.split, self.wybor_split = None, False                     # 1.0.16: dwóch graczy
         self.zapis = zapis if zapis is not None else wczytaj_zapis()
         self.info_zapis = magazyn().komunikat                         # np. „wczytano kopię zapasową”
         if getattr(magazyn(), "z_dema", False) and not self.info_zapis:
@@ -164,7 +178,7 @@ class Demo:
         self.t = 0.0
         self.rekord = False
         self.tlo = pz.PoziomGra(self.dane[0]) if self.dane else None   # przewijany krajobraz w menu
-        self.menu = ["GRAJ", "WYBÓR POZIOMU", "BEZ KOŃCA", "WYZWANIE DNIA", "JAMA YETI", "OSIĄGNIĘCIA", "USTAWIENIA", "JAK GRAĆ", "WYJŚCIE"]
+        self.menu = ["GRAJ", "WYBÓR POZIOMU", "BEZ KOŃCA", "WYZWANIE DNIA", "DWÓCH GRACZY", "JAMA YETI", "OSIĄGNIĘCIA", "USTAWIENIA", "JAK GRAĆ", "WYJŚCIE"]
         if wersja_demo.jest():                                        # demo: przycisk do strony sklepu
             self.menu.insert(self.menu.index("WYJŚCIE"), "LISTA ŻYCZEŃ")
         self.test_dane = None
@@ -209,7 +223,7 @@ class Demo:
     # poziom testowy (prototyp platformowy) ma indeks -1 i nie należy do kampanii
     def plik(self, i):
         return (TEST_PLIK if i == -1 else bk.PLIK + ".json" if i == -2 else wz.PLIK + ".json" if i == -3
-                else self.poziomy[i])
+                else os.path.join(SEKRETY, self.sekret_plik or "") if i == -4 else self.poziomy[i])
 
     def dane_poz(self, i):
         if i == -2:                                                   # bez końca: przy każdym starcie nowa trasa
@@ -220,11 +234,49 @@ class Demo:
             if getattr(self, "wz_dane", None) is None:
                 self.wz_dane = wz.trasa(getattr(self, "wz_dzien", None))
             return self.wz_dane
+        if i == -4:
+            return self.sekrety[self.sekret_plik]
         if i == -1:
             if self.test_dane is None:
                 self.test_dane = pz.wczytaj(TEST_PLIK)
             return self.test_dane
         return self.dane[i]
+
+    # ---- 1.0.16: sekrety
+    def znalezione_sekrety(self):
+        """Odkryte tajne poziomy (pliki), w kolejności odkrycia."""
+        z = self.zapis.get("sekrety")
+        return [n for n in (z if isinstance(z, list) else []) if n in self.sekrety]
+
+    def wybor_pozycje(self):
+        """Wiersze WYBORU POZIOMU: kampania, a pod nią odkryte sekrety (ujemne = sekret)."""
+        return list(range(len(self.poziomy))) + [("s", n) for n in self.znalezione_sekrety()]
+
+    def odkryj_sekret(self, s_):
+        n = s_.get("poziom")
+        if n not in self.sekrety:
+            return False
+        z = self.zapis.setdefault("sekrety", [])
+        if not isinstance(z, list):
+            z = self.zapis["sekrety"] = []
+        nowy = n not in z
+        if nowy:
+            z.append(n)
+        self.sekret_plik = n
+        self.sekret_intro = (s_.get("nazwa") or self.sekrety[n].get("nazwa", "SEKRET"), 0.0, nowy)
+        self.dziennik.koniec("sekret", self.game)
+        zapisz_zapis(self.zapis, True)
+        self.osi.sprawdz("start", self)
+        self.st = "sekret_intro"
+        return True
+
+    def start_wybor(self, j):
+        poz = self.wybor_pozycje()[j]
+        if isinstance(poz, tuple):
+            self.sekret_plik = poz[1]
+            self.start(-4)
+        else:
+            self.start(poz)
 
     def nastepny_nieukonczony(self):
         for i in range(len(self.poziomy)):
@@ -240,6 +292,7 @@ class Demo:
 
     def start(self, i):
         self.przerwij()
+        self.wybor_split = False
         self.ocena = None
         g = self.game                                                 # seria restartów do osiągnięcia
         if g is not None and self.st == "gra" and i == self.idx and g.st != "done":
@@ -260,6 +313,7 @@ class Demo:
         self.monety_jazda, self.osc_ulamek = 0, 0.0
         kr = self.opis_klawiszy("restart").split(" / ")[0]           # 1.0.16: podpowiedź z przypisanym klawiszem restartu
         self.game.podpowiedz = (("ENTER: DALEJ   %s: JESZCZE RAZ   ESC: MENU" % kr) if 0 <= i and i + 1 < len(self.dane)
+                                else ("ENTER: WYBÓR POZIOMU   %s: JESZCZE RAZ" % kr) if i == -4
                                 else ("%s: JESZCZE RAZ   ESC: MENU" % kr) if i in (-1, -2, -3)
                                 else ("ENTER: KONIEC DEMA   %s: JESZCZE RAZ" % kr))
         self.game.podpowiedz_over = (("%s: JESZCZE RAZ   ESC: MENU" % kr) if pygame.K_SPACE in self.uklad.klawisze("restart")
@@ -530,6 +584,8 @@ class Demo:
 
     def zdarzenie_pada(self, el):
         """Element z Pady.zdarzenie: klawisz menu, akcja gry albo przycisk do przypisania."""
+        if self.st == "split" and self.split is not None and self.split.faza == "garaz":
+            return None                                               # garaż dwóch graczy czyta pady sam
         if isinstance(el, tuple):
             if self.czeka and self.czeka[1] == 3:
                 self.uklad.ustaw_pad(self.czeka[0], el[1])
@@ -544,6 +600,8 @@ class Demo:
         k = e.key
         if self.czeka is not None:                                    # czekamy na nowy klawisz
             return self.key_przypisz(k)
+        if self.st == "split" and self.split is not None and self.split.pisze():
+            return self.split.tekst(e)                                # nazwa gracza: litery nie są skrótami
         if k == pygame.K_f:
             self.pelny_ekran()
             return
@@ -553,6 +611,11 @@ class Demo:
         if k == pygame.K_m and self.st != "gra":
             self.wycisz()
             return
+        if self.st == "split":
+            if self.split.key(k) == "menu":
+                self.split, self.st, self.sel = None, "wybor", self.sel
+                garaz.zastosuj_wyglad(self.zapis)
+            return None
         if self.st == "pomoc":
             if self.daj_pomoc().key(k) == "wyjdz":
                 self.pomoc = None
@@ -582,16 +645,28 @@ class Demo:
                 self.wybierz_menu()
             elif k == pygame.K_ESCAPE:
                 return "quit"
+        elif self.st == "sekret_intro":
+            if k in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER):
+                self.start(-4)
         elif self.st == "wybor":
-            n = len(self.poziomy)
+            n = len(self.wybor_pozycje())
+            self.sel %= n
             if k in (pygame.K_UP, pygame.K_w):
                 self.sel = (self.sel - 1) % n
             elif k in (pygame.K_DOWN, pygame.K_s):
                 self.sel = (self.sel + 1) % n
             elif k in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_KP_ENTER):
-                self.start(self.sel)
+                if getattr(self, "wybor_split", False):
+                    poz = self.wybor_pozycje()[self.sel]
+                    dane = self.sekrety[poz[1]] if isinstance(poz, tuple) else self.dane[poz]
+                    self.split, self.st = dwoch_graczy.Split(self, dane), "split"
+                else:
+                    self.start_wybor(self.sel)
             elif k == pygame.K_ESCAPE:
-                self.st, self.sel = "menu", 1
+                if getattr(self, "wybor_split", False):
+                    self.wybor_split, self.st, self.sel = False, "menu", self.menu.index("DWÓCH GRACZY")
+                else:
+                    self.st, self.sel = "menu", 1
         elif self.st == "osiagniecia":
             n = len(os_.LISTA)
             if k in (pygame.K_UP, pygame.K_w):
@@ -660,6 +735,8 @@ class Demo:
                 self.start(self.idx)
             elif k in (pygame.K_RETURN, pygame.K_KP_ENTER) and g.st == "done" and self.idx == -1:
                 self.st, self.sel = "menu", self.menu.index("TEST: PLATFORMY")
+            elif k in (pygame.K_RETURN, pygame.K_KP_ENTER) and g.st == "done" and self.idx == -4:
+                self.wyjdz_z_gry()
             elif k in (pygame.K_RETURN, pygame.K_KP_ENTER) and g.st == "done":
                 if self.idx + 1 < len(self.dane):
                     self.start(self.idx + 1)
@@ -700,6 +777,9 @@ class Demo:
             self.st, self.sel = "menu", self.menu.index("BEZ KOŃCA")
         elif self.idx == -3:
             self.st, self.sel = "wyzwanie", 0
+        elif self.idx == -4:
+            zn = self.znalezione_sekrety()
+            self.st, self.sel = "wybor", len(self.poziomy) + (zn.index(self.sekret_plik) if self.sekret_plik in zn else 0)
         else:
             self.st, self.sel = "wybor", self.idx
 
@@ -850,11 +930,13 @@ class Demo:
         if co == "GRAJ":
             self.start(self.nastepny_nieukonczony())
         elif co == "WYBÓR POZIOMU":
-            self.st, self.sel = "wybor", self.nastepny_nieukonczony()
+            self.st, self.sel, self.wybor_split = "wybor", self.nastepny_nieukonczony(), False
         elif co == "BEZ KOŃCA":
             self.start(-2)
         elif co == "WYZWANIE DNIA":
             self.st = "wyzwanie"
+        elif co == "DWÓCH GRACZY":                                     # 1.0.16: podzielony ekran
+            self.wybor_split, self.st, self.sel = True, "wybor", 0
         elif co == "TEST: PLATFORMY":
             self.start(-1)
         elif co == "OSIĄGNIĘCIA":
@@ -910,6 +992,16 @@ class Demo:
         self.dzwiek_silnika(dt)
         if self.st == "garaz" and self.garaz:
             self.garaz.tick(dt)
+        if self.st == "split" and self.split is not None:
+            self.split.tick(dt)
+            if self.split.wyjscie:
+                self.split, self.st = None, "wybor"
+                garaz.zastosuj_wyglad(self.zapis)
+        if self.st == "sekret_intro":
+            n, t, nowy = self.sekret_intro
+            self.sekret_intro = (n, t + dt, nowy)
+            if t + dt > SEKRET_INTRO:
+                self.start(-4)
         if self.st == "pomoc":
             self.daj_pomoc().tick(dt)
         if self.st == "gra":
@@ -949,6 +1041,8 @@ class Demo:
                 self.pokaz_dary()
             if before == "play" and g.st == "over" and self.idx == -3:
                 self.zakoncz_wyzwanie()
+            if before == "play" and g.st == "sekret" and not self.odkryj_sekret(g.sekret):
+                g.st = "play"                                         # brak pliku sekretu: jedziemy dalej
             if before == "play" and g.st == "done":
                 self.zakoncz()
             elif g.st == "over" and self.dziennik.proba is not None:
@@ -1060,6 +1154,10 @@ class Demo:
         if self.st == "garaz":
             self.garaz.draw(scr)
             return
+        if self.st == "sekret_intro":
+            return self.draw_sekret_intro(scr)
+        if self.st == "split" and self.split is not None:
+            return self.split.draw(scr)
         self.draw_tlo(scr)
         if self.st == "menu":
             self.draw_menu(scr)
@@ -1275,6 +1373,11 @@ class Demo:
 
     def draw_menu(self, scr):
         self.panel(scr)
+        if swieta.jest():                                             # 1.0.16: świąteczne menu
+            swieta.choinka(scr, W / 2 - 392, H - 22, 220, self.t)
+            swieta.lancuch_lampek(scr, W / 2 - 300, W / 2 + 300, H / 2 - 198, self.t)
+            txt(scr, "WESOŁYCH", W / 2 + 400, H / 2 - 160, 20, (255, 120, 110))
+            txt(scr, "ŚWIĄT!", W / 2 + 400, H / 2 - 136, 20, (255, 120, 110))
         txt(scr, "YETI NA QUADZIE", W / 2, H / 2 - 140, 56, BIALY)
         txt(scr, ("WERSJA DEWELOPERSKA  ·  %s" if DEWELOPER else "DEMO  ·  WERSJA %s" if wersja_demo.jest()
                   else "DEMO ALPHA  ·  WERSJA %s") % WERSJA,
@@ -1305,24 +1408,48 @@ class Demo:
         monety.rysuj(scr, x - w - 16, y, 11, self.t)
         txt(scr, tekst, x, y, 22, YEL, "r")
 
+    def draw_sekret_intro(self, scr):
+        """Plansza po wjechaniu w ukryte wejście."""
+        nazwa, t, nowy = self.sekret_intro
+        if self.game is not None:
+            self.game.draw_kadr(scr)
+        zaslona = pygame.Surface((W, H), pygame.SRCALPHA)
+        zaslona.fill((10, 12, 24, min(235, int(t / .6 * 235))))
+        scr.blit(zaslona, (0, 0))
+        if t > .4:
+            txt(scr, "ODKRYŁEŚ SEKRET!" if nowy else "SEKRET", W / 2, H / 2 - 50, 52, YEL)
+            txt(scr, nazwa, W / 2, H / 2 + 14, 30, BIALY)
+            txt(scr, "Od teraz znajdziesz go w WYBORZE POZIOMU.", W / 2, H / 2 + 58, 18, SZARY)
+
     def draw_wybor(self, scr):
         self.panel(scr)
-        txt(scr, "WYBÓR POZIOMU", W / 2, H / 2 - 160, 36, BIALY)
-        n = len(self.poziomy)
+        txt(scr, "DWÓCH GRACZY: WYBIERZ TRASĘ" if getattr(self, "wybor_split", False) else "WYBÓR POZIOMU", W / 2, H / 2 - 160, 36, BIALY)
+        if getattr(self, "wybor_split", False):
+            txt(scr, "Gracz 1: A/D, W lub spacja, S, E    Gracz 2: strzałki, prawy Ctrl    (pad = gracz 2)", W / 2, H / 2 - 128, 14, SZARY)
+        pozycje = self.wybor_pozycje()
+        n = len(pozycje)
+        self.sel %= max(1, n)
         od = max(0, min(self.sel - 2, n - 5))
-        for j, i in enumerate(range(od, min(n, od + 5))):
+        for j, jj in enumerate(range(od, min(n, od + 5))):
             y = H / 2 - 100 + j * 56
-            w = self.wynik(i)
-            sel = i == self.sel
+            poz = pozycje[jj]
+            sekret = isinstance(poz, tuple)
+            if sekret:
+                dane_i = self.sekrety[poz[1]]
+                w = self.zapis["poziomy"].get(poz[1], {})
+            else:
+                i, dane_i = poz, self.dane[poz]
+                w = self.wynik(i)
+            sel = jj == self.sel
             if sel:
-                pygame.draw.rect(scr, (79, 134, 189), (W / 2 - 290, y - 24, 580, 50), border_radius=10)
-            nazwa = self.dane[i].get("nazwa", os.path.basename(self.poziomy[i]))
-            napis = "%d. %s" % (i + 1, nazwa[:30])
+                pygame.draw.rect(scr, (150, 110, 40) if sekret else (79, 134, 189), (W / 2 - 290, y - 24, 580, 50), border_radius=10)
+            nazwa = dane_i.get("nazwa", poz[1] if sekret else os.path.basename(self.poziomy[i]))
+            napis = ("SEKRET: %s" % nazwa[:24]) if sekret else "%d. %s" % (i + 1, nazwa[:30])
             txt(scr, napis, W / 2 - 274, y - 6, 22, YEL if sel else BIALY, "l")
             if w.get("ukonczony"):                                    # serce: przejechany bez straty życia
                 hx = W / 2 - 274 + yq.font(22).size(jezyk.t(napis))[0] + 18
                 self.serce(scr, hx, y - 6, w.get("bez_straty"))
-            m = pz.medale(self.dane[i])
+            m = pz.medale(dane_i)
             if w.get("ukonczony"):
                 info = "rekord %d   czas %.1f s   złote %d/%d   próby %d" % (
                     w.get("punkty", 0), w.get("czas", 0), w.get("zlote", 0), w.get("zlote_max", 0), w.get("proby", 0))

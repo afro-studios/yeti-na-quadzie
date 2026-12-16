@@ -957,6 +957,11 @@ class Edytor:
                 yq.poly(scr, KOLOR["checkpoint"], [(gx_, gy_ - 90 * z), (gx_ + 40 * z, gy_ - 78 * z), (gx_, gy_ - 66 * z)], w=2)
             elif o["typ"] == "drzewo":
                 yq.poly(scr, KOLOR["drzewo"], [(gx_ - 30 * z, gy_), (gx_, gy_ - 110 * z), (gx_ + 30 * z, gy_)], w=2)
+            elif o["typ"] == "sekret":                                # 1.0.16: ukryte wejście do tajnego poziomu
+                sx, sy = self.ws(o["x"], surf(o["x"]) - o["o"])
+                pygame.draw.line(scr, (190, 205, 220), (gx_, gy_), (sx, sy), 1)
+                yq.ell(scr, (22, 26, 36), sx, sy - 22 * z, 30 * z, 26 * z)
+                txt(scr, "SEKRET: %s" % o.get("poziom", "?"), sx, sy - 70 * z, u(12), (255, 220, 120))
         for p in d.get("platformy", []):                              # platformy i windy
             a_, b_ = self.ws(p["x0"], p["y0"]), self.ws(p["x1"], p["y1"])
             pygame.draw.line(scr, (176, 112, 60), a_, b_, max(3, int(12 * z)))
