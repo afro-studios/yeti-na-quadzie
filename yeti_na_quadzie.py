@@ -735,8 +735,11 @@ class Game:
         a, b = cam - 20, cam + W + 20
         xs = [a + i * 8 for i in range(int((b - a) / 8) + 2)]
         top = [self.sp(x, h(x)) for x in xs]
-        pygame.draw.polygon(scr, (250, 253, 255), top + [(top[-1][0], H + 10), (top[0][0], H + 10)])
-        low = [(px, py + 70) for px, py in top]
+        # wielokąty przycięte do ekranu: teren daleko pod/nad kadrem (np. dolina pod chmurami)
+        # bez przycięcia wypełniał tysiące pikseli w pionie i dławił FPS (dziennik 1.0.15: 15 FPS w Chmurach)
+        gora = [(px, min(max(py, -10), H + 10)) for px, py in top]
+        pygame.draw.polygon(scr, (250, 253, 255), gora + [(top[-1][0], H + 10), (top[0][0], H + 10)])
+        low = [(px, min(max(py + 70, -10), H + 10)) for px, py in top]
         if getattr(self, "snieg_img", None) is not None:             # śnieg z pliku grafiki/snieg.png
             self.draw_tekstura_sniegu(scr, top)
         else:
@@ -782,6 +785,7 @@ class Game:
         ox = int(self.cam - self.shx) % tw
         oy = int(self.camYs - self.shy) % th
         kl.blit(kafle, (0, 0), (ox, oy, sw, sh))
+        top = [(px, min(max(py, -10), sh + 10)) for px, py in top]          # przycięte do ekranu (FPS)
         pygame.draw.polygon(kl, (0, 0, 0, 0), top + [(top[-1][0], -10), (top[0][0], -10)])   # nad terenem pusto
         scr.blit(kl, (0, 0))
 

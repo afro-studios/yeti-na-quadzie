@@ -228,8 +228,9 @@ def draw_ground(g, scr):
     a, b = cam - 20, cam + W + 20
     xs = [a + i * 8 for i in range(int((b - a) / 8) + 2)]
     top = [g.sp(x, h(x)) for x in xs]
-    pygame.draw.polygon(scr, PIASEK, top + [(top[-1][0], H + 10), (top[0][0], H + 10)])
-    low = [(px, py + 60) for px, py in top]
+    gora = [(px, min(max(py, -10), H + 10)) for px, py in top]                  # przycięte do ekranu (FPS)
+    pygame.draw.polygon(scr, PIASEK, gora + [(top[-1][0], H + 10), (top[0][0], H + 10)])
+    low = [(px, min(max(py + 60, -10), H + 10)) for px, py in top]
     pygame.draw.polygon(scr, PIASEK_CIEMNY, low + [(low[-1][0], H + 10), (low[0][0], H + 10)])
     for i in range(0, len(xs) - 1, 3):                                            # zmarszczki piasku
         wx = xs[i] - (xs[i] % 24)
