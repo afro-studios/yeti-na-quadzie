@@ -1,5 +1,8 @@
 YETI NA QUADZIE – co nowego w 1.0.16
 
+PŁYNNOŚĆ
+- Tatry III: W chmurach już się nie tną nad doliną pod platformami (wcześniej nawet 15 FPS). Gra nie rysuje już ziemi leżącej daleko pod ekranem. Dotyczy też Egiptu.
+
 DWÓCH GRACZY (nowy tryb, menu główne)
 - Podzielony ekran na jednym komputerze: gracz 1 na górze, gracz 2 na dole, ta sama trasa, wyścig do schroniska. Wybierasz dowolny poziom (także odkryte sekrety).
 - Gracz 1: A/D, W lub spacja skok, S salto, E super umiejętność. Gracz 2: strzałki (↑ skok, ↓ salto), prawy Ctrl super. Pad steruje graczem 2 (drugi pad graczem 1).
