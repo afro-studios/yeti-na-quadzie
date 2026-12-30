@@ -24,6 +24,7 @@ import sys
 
 import pygame
 
+import pasek_tytulu
 import swieta
 
 # ---------------------------------------------------------------- ustawienia
@@ -917,6 +918,7 @@ def main():
     pygame.mixer.pre_init(22050, -16, 1, 512)
     pygame.init()
     scr = pygame.display.set_mode((W, H), pygame.SCALED | pygame.RESIZABLE)
+    pasek_tytulu.dopasuj()
     pygame.display.set_caption("Yeti na Quadzie")
     clock = pygame.time.Clock()
     g = Game()

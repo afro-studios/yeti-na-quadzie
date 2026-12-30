@@ -44,6 +44,7 @@ import unicodedata
 
 import pygame
 
+import pasek_tytulu
 import poziom as pz
 import yeti_na_quadzie as yq
 from yeti_na_quadzie import YEL, ICE, ICE_TXT, RED, O, txt
@@ -1085,12 +1086,14 @@ def main():
         dw, dh = 1600, 900
     ustaw_okno(max(960, int(dw * .9)), max(540, int(dh * .85)))
     scr = pygame.display.set_mode((W, H), pygame.RESIZABLE)
+    pasek_tytulu.dopasuj()
     game_surf = pygame.Surface((GW, GH))
     pygame.display.set_caption("Yeti na Quadzie – edytor poziomów")
     ikona = os.path.join(KATALOG, "yeti_ikona.png")
     if os.path.exists(ikona):
         pygame.display.set_icon(pygame.image.load(ikona))
     clock = pygame.time.Clock()
+    focus_gained = getattr(pygame, "WINDOWFOCUSGAINED", None)
     ed = Edytor(sciezka)
 
     zegar = yq.Zegar()
@@ -1102,6 +1105,8 @@ def main():
             if e.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            if focus_gained is not None and e.type == focus_gained:
+                pasek_tytulu.dopasuj()
             if e.type == pygame.VIDEORESIZE:
                 ustaw_okno(max(640, e.w), max(360, e.h))
                 scr = pygame.display.set_mode((W, H), pygame.RESIZABLE)
