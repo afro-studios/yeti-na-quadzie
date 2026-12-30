@@ -21,10 +21,26 @@ Na Windowsie wystarczy też dwuklik na `URUCHOM_DEMO.bat`.
 | `yeti_demo.py` / `URUCHOM_DEMO.bat` | gra |
 | `yeti_dev.py` / `URUCHOM_DEV.bat` | gra w trybie deweloperskim: licznik FPS, nakładka z fizyką, menu DEWELOPER |
 | `yeti_edytor.py` / `EDYTOR.bat` | edytor poziomów |
-| `ZBUDUJ_EXE.bat` | buduje pliki .exe (gra, edytor, wersja dev) |
-| `ZBUDUJ_DLA_TESTEROW.bat` | buduje zip z samą grą dla testerów |
+| `budowa_dystrybucji.py` | buduje paczkę z grą, która nie potrzebuje Pythona (Windows i Linux) |
+| `ZBUDUJ_EXE.bat` | Windows: folder z grą, edytorem i wersją dev |
+| `ZBUDUJ_DLA_TESTEROW.bat` | Windows: zip z samą grą dla testerów |
 
 Przy pierwszym uruchomieniu gra sama tworzy muzykę (`muzyka/`) i zapis (`yeti_zapis.json`). Tych plików nie wrzucamy do repo.
+
+## Budowanie paczki
+
+Paczka działa na tym systemie, na którym powstała: wersję na Windowsa buduj na Windowsie, a na Linuksa na Linuksie.
+
+**Windows:** dwuklik na `ZBUDUJ_EXE.bat` albo `ZBUDUJ_DLA_TESTEROW.bat`. Oba same instalują narzędzia i wołają `budowa_dystrybucji.py`.
+
+**Linux** (Debian/Ubuntu):
+
+```bash
+sudo apt install python3-venv binutils
+python3 -m venv .venv
+.venv/bin/pip install --upgrade pygame-ce pyinstaller
+.venv/bin/python budowa_dystrybucji.py
+```
 
 ## Sterowanie
 
@@ -58,6 +74,7 @@ Esc/P pauza, M dźwięk, G duch, F pełny ekran, F3 licznik FPS. Pełny opis jes
 | `jezyk.py`, `teksty/` | tłumaczenia (`en.json`, `szablon.json` dla nowych języków) |
 | `dziennik.py` | zapis każdej próby do `yeti_dziennik.csv` (dane z testów) |
 | `gen_muzyka.py` | generator muzyki chiptune |
+| `budowa_dystrybucji.py`, `YetiNaQuadzie.spec` | budowanie paczek i przepis dla PyInstallera |
 | `poziomy/` | poziomy w JSON, kolejność w `kampania.txt`; `poziomy/czesci/` to fragmenty długich poziomów, `poziomy/sekrety/` ukryte poziomy |
 | `czcionki/` | czcionka Titan One (licencja OFL w `OFL_TitanOne.txt`) |
 

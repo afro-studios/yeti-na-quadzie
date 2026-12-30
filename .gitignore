@@ -19,12 +19,12 @@ demo.json
 # Muzyka generuje się sama przy pierwszym uruchomieniu (gen_muzyka.py)
 muzyka/
 
-# Budowanie exe (ZBUDUJ_EXE.bat, ZBUDUJ_DLA_TESTEROW.bat)
+# Budowanie paczek (budowa_dystrybucji.py, ZBUDUJ_EXE.bat, ZBUDUJ_DLA_TESTEROW.bat)
+/tymczasowe/
 build/
 dist/
 paczka/
-YetiNaQuadzie_gotowe/
-*.spec
+YetiNaQuadzie_*/
 *.exe
 *.zip
 *.pdf
