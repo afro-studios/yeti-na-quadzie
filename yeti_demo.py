@@ -44,6 +44,7 @@ import zlecenia as zl
 import wersja_demo
 import pomoc
 import ekran
+import pasek_tytulu
 import sterowanie
 import gen_muzyka
 import osiagniecia as os_
@@ -1706,6 +1707,7 @@ def main():
             print("Brak poziomów w folderze poziomy/ (albo w poziomy/kampania.txt).")
             return
         focus_lost = getattr(pygame, "WINDOWFOCUSLOST", None)
+        focus_gained = getattr(pygame, "WINDOWFOCUSGAINED", None)
         zegar = yq.Zegar()
         while True:
             ms = clock.tick(yq.FPS)
@@ -1713,6 +1715,8 @@ def main():
             if demo.st == "gra" and demo.game is not None and demo.game.st == "play":
                 demo.dziennik.klatka(ms)                            # FPS do dziennika testu
             for e in pygame.event.get():
+                if focus_gained is not None and e.type == focus_gained:
+                    pasek_tytulu.dopasuj()
                 if e.type == pygame.QUIT:
                     demo.przerwij()
                     dokoncz_zapis()

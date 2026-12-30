@@ -14,6 +14,7 @@ import sys
 import pygame
 
 import jezyk
+import pasek_tytulu
 import yeti_na_quadzie as yq
 
 W, H = yq.W, yq.H
@@ -86,6 +87,7 @@ def _ustaw_tryb():
         okno = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     else:
         okno = pygame.display.set_mode(_rozmiar_okna, pygame.RESIZABLE)
+    pasek_tytulu.dopasuj()
 
 
 def przelacz_pelny():
